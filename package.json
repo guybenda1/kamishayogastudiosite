@@ -1,0 +1,10 @@
+{
+  "name": "kamisha-yoga-studio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "אתר סטטי חד-עמודי לסטודיו יוגה קמישה. אין שלב build אמיתי — הסקריפט קיים רק כדי שהגדרת build ישנה בממשק של Netlify לא תכשיל את הפריסה.",
+  "scripts": {
+    "build": "echo 'static site — nothing to build'",
+    "start": "python3 -m http.server 8000"
+  }
+}
