@@ -1,8 +1,11 @@
 # אתר סטטי בקובץ אחד — אין שלב build.
+# הפקודה מוגדרת במפורש כדי לדרוס הגדרת build ישנה בממשק של Netlify
+# (בעבר היה כאן "npm run build" עבור אפליקציית Vite שהוסרה).
 [build]
   publish = "."
+  command = "echo 'static site — nothing to build'"
 
-# כותרות מטמון: התמונות ממותגות בשם קבוע, אז מטמון קצר עם revalidation.
+# כותרות מטמון
 [[headers]]
   for = "/images/*"
   [headers.values]
