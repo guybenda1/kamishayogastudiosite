@@ -59,13 +59,13 @@
   <meta property="og:description" content="מרחב אינטימי ומעורר השראה במעלה אדומים. תרגולי אשטנגה ויניאסה קבוצתיים ואישיים, סדנאות, ריטריטים וליווי גופנפש.">
   <meta property="og:image" content="images/hero.jpg">
 
-  <!-- Google Fonts: Frank Ruhl Libre (כותרות) + Heebo (טקסט) -->
+  <!-- Google Fonts: Heebo בלבד (כותרות וטקסט) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;600;700&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Favicon (אות K על רקע חרסית) -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%233E4A35'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='58' fill='%23C17F55' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%233E4A35'/%3E%3Ctext x='50' y='68' font-family='Heebo,Helvetica,Arial,sans-serif'%20font-weight='800' font-size='58' fill='%23C17F55' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 
   <style>
   /* ==========================================================================
@@ -86,8 +86,8 @@
     --charcoal-soft:#57574C;
 
     /* טיפוגרפיה */
-    --font-head:'Frank Ruhl Libre', Georgia, 'Times New Roman', serif;
-    --font-body:'Heebo', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    /* טיפוגרפיה: Heebo בלבד — כותרות נבדלות במשקל, לא בגופן */
+    --font:'Heebo', 'Segoe UI', system-ui, -apple-system, sans-serif;
 
     /* פינות */
     --r-sm:12px;
@@ -109,6 +109,8 @@
 
     --header-h:76px;
     --ease:cubic-bezier(.22,.61,.36,1);
+    /* עקומת ease-out-expo — יציאה רכה וארוכה, לתחושת פרימיום */
+    --ease-expo:cubic-bezier(.16,1,.3,1);
   }
 
   /* ==========================================================================
@@ -118,7 +120,7 @@
   html{scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 16px); -webkit-text-size-adjust:100%}
   body{
     margin:0;
-    font-family:var(--font-body);
+    font-family:var(--font);
     font-weight:400;
     font-size:clamp(16px,1.05vw,17px);
     line-height:1.85;
@@ -128,11 +130,11 @@
   }
   body.nav-open{overflow:hidden}
 
-  h1,h2,h3,h4{font-family:var(--font-head); font-weight:500; color:var(--sage-deep); margin:0 0 .5em; line-height:1.25; letter-spacing:-.01em}
-  h1{font-size:clamp(2.1rem,5.4vw,3.9rem); font-weight:600}
-  h2{font-size:clamp(1.75rem,3.6vw,2.85rem); font-weight:600}
-  h3{font-size:clamp(1.15rem,1.9vw,1.45rem); font-weight:600}
-  h4{font-size:1.05rem; font-weight:600}
+  h1,h2,h3,h4{font-family:var(--font); color:var(--sage-deep); margin:0 0 .5em; line-height:1.22; letter-spacing:-.022em}
+  h1{font-size:clamp(2.1rem,5.4vw,3.9rem); font-weight:800}
+  h2{font-size:clamp(1.75rem,3.6vw,2.85rem); font-weight:800}
+  h3{font-size:clamp(1.15rem,1.9vw,1.45rem); font-weight:700}
+  h4{font-size:1.05rem; font-weight:700; letter-spacing:-.01em}
   p{margin:0 0 1.15em}
   p:last-child{margin-bottom:0}
   a{color:var(--terracotta-dark); text-decoration:none; transition:color .25s var(--ease)}
@@ -197,7 +199,7 @@
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:10px;
     min-height:48px; padding:13px 28px;
-    font-family:var(--font-body); font-size:1rem; font-weight:500;
+    font-family:var(--font); font-size:1rem; font-weight:500;
     border-radius:var(--r-pill);
     text-align:center; white-space:nowrap;
     transition:transform .3s var(--ease), box-shadow .3s var(--ease), background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
@@ -282,11 +284,24 @@
      7. אנימציות כניסה
      ========================================================================== */
   .reveal{
-    opacity:0; transform:translateY(28px);
-    transition:opacity .8s var(--ease), transform .8s var(--ease);
+    opacity:0;
+    transform:translateY(34px) scale(.97);
+    transition:opacity 1.05s var(--ease-expo), transform 1.05s var(--ease-expo);
     will-change:opacity, transform;
   }
-  .reveal.is-visible{opacity:1; transform:none}
+  .reveal.is-visible{opacity:1; transform:translateY(0) scale(1)}
+
+  /* פס התקדמות גלילה — נצמד לקצה העליון של המסך ומתמלא מימין לשמאל */
+  .scroll-progress{
+    position:fixed; inset-block-start:0; inset-inline:0; z-index:105;
+    height:3px; pointer-events:none;
+  }
+  .scroll-progress__bar{
+    display:block; height:100%; width:100%;
+    transform:scaleX(0); transform-origin:right center;
+    background:linear-gradient(90deg, var(--gold), var(--terracotta) 45%, var(--sage));
+    will-change:transform;
+  }
 
   @keyframes float-bob{
     0%,100%{transform:translateY(0)}
@@ -331,7 +346,7 @@
     color:var(--sage-light); font-size:22px;
   }
   .logo__text{display:flex; flex-direction:column; line-height:1.15}
-  .logo__name{font-family:var(--font-head); font-size:1.06rem; font-weight:600; color:var(--sage-deep); letter-spacing:.01em}
+  .logo__name{font-family:var(--font); font-size:1.06rem; font-weight:800; letter-spacing:-.01em; color:var(--sage-deep); letter-spacing:.01em}
   .logo__sub{font-size:.62rem; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--terracotta-dark)}
 
   .nav{display:flex; align-items:center; gap:4px}
@@ -447,7 +462,7 @@
     width:38px; height:38px; flex:none; display:grid; place-items:center;
     border-radius:11px; background:var(--sage-mist); color:var(--sage-deep); font-size:20px;
   }
-  .hero-badge b{display:block; font-family:var(--font-head); font-size:1rem; color:var(--sage-deep); font-weight:600; line-height:1.3}
+  .hero-badge b{display:block; font-family:var(--font); font-size:1rem; color:var(--sage-deep); font-weight:700; line-height:1.3}
   .hero-badge span{font-size:.79rem; color:var(--charcoal-soft); line-height:1.4}
   .hero-badge--a{inset-block-end:34px; inset-inline-start:-26px}
   .hero-badge--b{inset-block-start:26px; inset-inline-end:-22px}
@@ -478,8 +493,8 @@
     border-inline-start:4px solid var(--terracotta);
   }
   .quote p{
-    font-family:var(--font-head); font-size:clamp(1.08rem,1.7vw,1.3rem);
-    font-weight:500; color:var(--sage-deep); line-height:1.6; margin:0;
+    font-family:var(--font); font-size:clamp(1.08rem,1.7vw,1.3rem);
+    font-weight:600; color:var(--sage-deep); line-height:1.6; margin:0;
   }
   .quote .ico{position:absolute; inset-block-start:14px; inset-inline-end:18px; font-size:34px; color:var(--sage-light); opacity:.55}
 
@@ -605,7 +620,7 @@
   .jewelry__photos .photo-box:nth-child(1){aspect-ratio:3/4; box-shadow:var(--sh-lg)}
   .jewelry__photos .photo-box:nth-child(2){aspect-ratio:3/4; box-shadow:var(--sh-lg); margin-block-start:34px}
   .jewelry__sub{
-    font-family:var(--font-head); font-size:1.06rem; font-weight:500;
+    font-family:var(--font); font-size:1.06rem; font-weight:600;
     color:var(--terracotta-dark); margin-bottom:1.2em;
   }
   .jewelry__text p{color:var(--charcoal-soft); font-weight:300}
@@ -626,15 +641,29 @@
   }
   .testi:hover{transform:translateY(-5px); box-shadow:var(--sh-md)}
   .stars{display:flex; gap:3px; color:var(--gold); font-size:17px; margin-bottom:16px}
-  .testi__quote{color:var(--charcoal-soft); font-weight:300; margin-bottom:22px; flex:1}
-  .testi__who{display:flex; align-items:center; gap:12px; padding-top:18px; border-top:1px solid rgba(169,185,154,.3)}
+  .testi__body{flex:1}
+  .testi__quote{color:var(--charcoal-soft); font-weight:300; margin-bottom:22px}
   .testi__avatar{
     width:44px; height:44px; flex:none; display:grid; place-items:center;
     border-radius:50%;
     background:linear-gradient(140deg, var(--sage-light), var(--sage));
-    color:#fff; font-family:var(--font-head); font-size:1.05rem; font-weight:600;
+    color:#fff; font-family:var(--font); font-size:1.05rem; font-weight:700;
   }
-  .testi__who b{display:block; font-weight:600; color:var(--sage-deep); font-size:1rem}
+
+  /* שורת השם. בדסקטופ — שורה סטטית בתחתית הכרטיס.
+     במובייל — כותרת אקורדיון לחיצה (ראו media query). */
+  .testi__head{
+    display:flex; align-items:center; gap:12px; width:100%;
+    margin:0; padding:18px 0 0;
+    border-top:1px solid rgba(169,185,154,.3);
+    background:none; font:inherit; color:inherit; text-align:start;
+    cursor:default;
+  }
+  .testi__head:disabled{cursor:default; opacity:1; color:inherit}
+  .testi__id{min-width:0}
+  .testi__id b{display:block; font-weight:700; color:var(--sage-deep); font-size:1rem}
+  .stars--sm{display:none}
+  .testi__chev{display:none}
 
   /* ==========================================================================
      17. באנר CTA
@@ -798,6 +827,38 @@
 
     .footer-grid{grid-template-columns:1fr; gap:32px}
     .wa-float{width:52px; height:52px; font-size:25px; inset-block-end:16px; inset-inline-start:16px}
+
+    /* --- המלצות: אקורדיון במובייל, כרטיס אחד פתוח בכל רגע --- */
+    .testi{padding:18px 20px}
+    .testi > .stars{display:none}          /* הדירוג עובר לכותרת */
+    .testi__body{flex:initial}
+    .testi__quote{margin-bottom:0}
+
+    .testi__head{
+      order:-1;                            /* הכותרת עולה לראש הכרטיס */
+      padding:0; border-top:0;
+      min-height:56px; cursor:pointer;
+    }
+    .stars--sm{display:flex; gap:2px; margin-top:3px; font-size:14px}
+    .testi__chev{
+      display:block; margin-inline-start:auto; flex:none;
+      font-size:22px; color:var(--sage);
+      transition:transform .45s var(--ease-expo);
+    }
+    .testi--acc.is-open .testi__chev{transform:rotate(180deg)}
+
+    /* הקיפול עצמו. ברירת המחדל (בלי JS) היא פתוח — כך התוכן
+       לעולם לא נעלם אם הסקריפט לא רץ. */
+    .testi--acc .testi__body{
+      display:grid; grid-template-rows:0fr;
+      opacity:0; margin-top:0; overflow:hidden;
+      transition:grid-template-rows .5s var(--ease-expo),
+                 opacity .35s var(--ease-expo),
+                 margin-top .5s var(--ease-expo);
+    }
+    .testi--acc .testi__body > *{min-height:0}
+    .testi--acc.is-open .testi__body{grid-template-rows:1fr; opacity:1; margin-top:16px}
+
   }
 
   @media (max-width:380px){
@@ -812,6 +873,8 @@
     html{scroll-behavior:auto}
     .reveal{opacity:1 !important; transform:none !important; transition:none !important}
     .floaty{animation:none !important}
+    /* הפרלקסה מנוטרלת גם ב-JS; זו רשת ביטחון נוספת */
+    [data-parallax]{transform:none !important}
     *,*::before,*::after{
       animation-duration:.01ms !important;
       animation-iteration-count:1 !important;
@@ -915,6 +978,9 @@
     <symbol id="i-arrow" viewBox="0 0 24 24">
       <path d="M19 12H5M11 6l-6 6 6 6"/>
     </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="m6 9.5 6 6 6-6"/>
+    </symbol>
     <symbol id="i-close" viewBox="0 0 24 24">
       <path d="m6 6 12 12M18 6 6 18"/>
     </symbol>
@@ -933,6 +999,9 @@
     </symbol>
   </defs>
 </svg>
+
+<!-- פס התקדמות גלילה -->
+<div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar" id="scrollBar"></span></div>
 
 <a class="sr-only" href="#main">דילוג לתוכן הראשי</a>
 
@@ -1016,8 +1085,8 @@
        Hero
        ======================================================================== -->
   <section class="hero" id="hero">
-    <span class="blob hero__blob-1" aria-hidden="true"></span>
-    <span class="blob hero__blob-2" aria-hidden="true"></span>
+    <span class="blob hero__blob-1" aria-hidden="true" data-parallax="0.22"></span>
+    <span class="blob hero__blob-2" aria-hidden="true" data-parallax="-0.14"></span>
 
     <div class="container hero__grid">
       <div class="hero__copy">
@@ -1414,6 +1483,7 @@
       <div class="testi-grid" data-stagger>
 
         <article class="testi reveal">
+          <!-- דירוג לתצוגת דסקטופ (מוסתר במובייל, שם הדירוג יושב בכותרת) -->
           <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
@@ -1421,16 +1491,24 @@
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
           </div>
-          <p class="testi__quote">"מקצועיות ברמה אחרת! אושר עילאי כשנכנסים לסטודיו, אווירה רגועה, הנאה, שחרור... סוג הספורט היחיד שאני מוכנה לתרגל, רק בגלל סטודיו קמישה והמורה המדהימה שאין כמותה ולא תהיה!"</p>
-          <div class="testi__who">
+
+          <div class="testi__body" id="testi-1-body">
+            <p class="testi__quote">"מקצועיות ברמה אחרת! אושר עילאי כשנכנסים לסטודיו, אווירה רגועה, הנאה, שחרור... סוג הספורט היחיד שאני מוכנה לתרגל, רק בגלל סטודיו קמישה והמורה המדהימה שאין כמותה ולא תהיה!"</p>
+          </div>
+
+          <!-- במובייל זו כותרת האקורדיון; בדסקטופ זו שורת השם בתחתית הכרטיס -->
+          <button class="testi__head" type="button">
             <span class="testi__avatar" aria-hidden="true">ג</span>
-            <span>
+            <span class="testi__id">
               <b>גודי א.</b>
+              <span class="stars stars--sm" aria-hidden="true"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg></span>
             </span>
-          </div>
+            <svg class="ico testi__chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </button>
         </article>
 
         <article class="testi reveal">
+          <!-- דירוג לתצוגת דסקטופ (מוסתר במובייל, שם הדירוג יושב בכותרת) -->
           <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
@@ -1438,16 +1516,24 @@
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
           </div>
-          <p class="testi__quote">"לימורי אישה מאוד מיוחדת, העברת היוגה בדרך טובה ונעימה, מקצועית. לצאת מהיוגה של לימור זה להתחדש במלוא האנרגיה הדרושה. פשוט כיף להגיע, לחוות ולהתמלא מחדש! תודה, את אישה מהממת ואין על שיעורי היוגה שלך."</p>
-          <div class="testi__who">
+
+          <div class="testi__body" id="testi-2-body">
+            <p class="testi__quote">"לימורי אישה מאוד מיוחדת, העברת היוגה בדרך טובה ונעימה, מקצועית. לצאת מהיוגה של לימור זה להתחדש במלוא האנרגיה הדרושה. פשוט כיף להגיע, לחוות ולהתמלא מחדש! תודה, את אישה מהממת ואין על שיעורי היוגה שלך."</p>
+          </div>
+
+          <!-- במובייל זו כותרת האקורדיון; בדסקטופ זו שורת השם בתחתית הכרטיס -->
+          <button class="testi__head" type="button">
             <span class="testi__avatar" aria-hidden="true">ג</span>
-            <span>
+            <span class="testi__id">
               <b>גליה ע.</b>
+              <span class="stars stars--sm" aria-hidden="true"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg></span>
             </span>
-          </div>
+            <svg class="ico testi__chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </button>
         </article>
 
         <article class="testi reveal">
+          <!-- דירוג לתצוגת דסקטופ (מוסתר במובייל, שם הדירוג יושב בכותרת) -->
           <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
@@ -1455,13 +1541,23 @@
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
           </div>
-          <p class="testi__quote">"מדריכה מדהימה. אימון מקצועי לגוף ולנפש."</p>
-          <div class="testi__who">
-            <span class="testi__avatar" aria-hidden="true">מ</span>
-            <span>
-              <b>מוריה פ.</b>
-            </span>
+
+          <div class="testi__body" id="testi-3-body">
+            <p class="testi__quote">"מדריכה מדהימה. אימון מקצועי לגוף ולנפש."</p>
           </div>
+
+          <!-- במובייל זו כותרת האקורדיון; בדסקטופ זו שורת השם בתחתית הכרטיס -->
+          <button class="testi__head" type="button">
+            <span class="testi__avatar" aria-hidden="true">מ</span>
+            <span class="testi__id">
+              <b>מוריה פ.</b>
+              <span class="stars stars--sm" aria-hidden="true"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg></span>
+            </span>
+            <svg class="ico testi__chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </button>
+        </article>
+
+      </div>
         </article>
 
       </div>
@@ -1651,11 +1747,40 @@
      1. Header — מעבר למצב "גלול"
      ---------------------------------------------------------------------- */
   var header = document.getElementById('siteHeader');
-  var onScroll = function () {
-    header.classList.toggle('is-scrolled', window.scrollY > 24);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  var scrollBar = document.getElementById('scrollBar');
+  // פרלקסה רק על עיטורי רקע — אלמנטים שאין להם אנימציית כניסה משלהם,
+  // כדי ששני ה-transform לא יתנגשו זה בזה.
+  var parallaxEls = reduceMotion ? [] : Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+  var ticking = false;
+
+  function onFrame() {
+    ticking = false;
+    var y = window.scrollY || window.pageYOffset || 0;
+
+    header.classList.toggle('is-scrolled', y > 24);
+
+    // פס ההתקדמות
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+    scrollBar.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+
+    // סחיפה עדינה של עיטורי ההירו, רק כל עוד ההירו קרוב למסך
+    if (parallaxEls.length && y < window.innerHeight * 1.6) {
+      for (var i = 0; i < parallaxEls.length; i++) {
+        var el = parallaxEls[i];
+        var speed = parseFloat(el.getAttribute('data-parallax')) || 0;
+        el.style.transform = 'translate3d(0,' + (y * speed).toFixed(2) + 'px,0)';
+      }
+    }
+  }
+
+  function requestFrame() {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onFrame); }
+  }
+
+  window.addEventListener('scroll', requestFrame, { passive: true });
+  window.addEventListener('resize', requestFrame, { passive: true });
+  onFrame();
 
   /* ----------------------------------------------------------------------
      2. מגירת ניווט למובייל
@@ -1757,7 +1882,60 @@
   }
 
   /* ----------------------------------------------------------------------
-     4. הדגשת הקישור הפעיל בניווט
+     4. המלצות — אקורדיון במובייל בלבד (כרטיס אחד פתוח בכל רגע)
+     ---------------------------------------------------------------------- */
+  var testiCards = Array.prototype.slice.call(document.querySelectorAll('.testi'));
+  var accMQ = window.matchMedia('(max-width: 600px)');
+
+  function closeAllTesti() {
+    testiCards.forEach(function (c) {
+      c.classList.remove('is-open');
+      var h = c.querySelector('.testi__head');
+      if (h && c.classList.contains('testi--acc')) h.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function syncAccordion(isMobile) {
+    testiCards.forEach(function (card, i) {
+      var head = card.querySelector('.testi__head');
+      var body = card.querySelector('.testi__body');
+      if (!head || !body) return;
+
+      if (isMobile) {
+        card.classList.add('testi--acc');
+        card.classList.remove('is-open');
+        head.disabled = false;
+        head.setAttribute('aria-controls', body.id || (body.id = 'testi-body-' + i));
+        head.setAttribute('aria-expanded', 'false');
+      } else {
+        // בדסקטופ הכל גלוי, והכותרת אינה אינטראקטיבית כלל
+        card.classList.remove('testi--acc', 'is-open');
+        head.disabled = true;
+        head.removeAttribute('aria-controls');
+        head.removeAttribute('aria-expanded');
+      }
+    });
+  }
+
+  testiCards.forEach(function (card) {
+    var head = card.querySelector('.testi__head');
+    if (!head) return;
+    head.addEventListener('click', function () {
+      if (!card.classList.contains('testi--acc')) return;   // דסקטופ — אין פעולה
+      var wasOpen = card.classList.contains('is-open');
+      closeAllTesti();
+      if (!wasOpen) {
+        card.classList.add('is-open');
+        head.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  syncAccordion(accMQ.matches);
+  accMQ.addEventListener('change', function (e) { syncAccordion(e.matches); });
+
+  /* ----------------------------------------------------------------------
+     5. הדגשת הקישור הפעיל בניווט
      ---------------------------------------------------------------------- */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('#mainNav a[href^="#"]'));
   var sections = navLinks
