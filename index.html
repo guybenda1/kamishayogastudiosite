@@ -1,83 +1,2369 @@
 <!doctype html>
+<!--
+  ============================================================================
+  Kamisha Boutique Yoga Studio — עיצוב מחדש (גרסה חד-עמודית, קובץ אחד)
+  ============================================================================
+
+  קובץ עצמאי לחלוטין: HTML + CSS + JS. אין תלות בספריות חיצוניות
+  מלבד Google Fonts. ניתן להעלות כמו שהוא לכל שירות סטטי
+  (Netlify / GitHub Pages / Vercel / Wix Studio וכו').
+
+  ---------------------------------------------------------------------------
+  תמונות
+  ---------------------------------------------------------------------------
+  התמונות שבתיקייה images/ הן תמונות אמיתיות של הסטודיו.
+
+  כל תמונה בנויה כ"קופסת תמונה": תגית <img> שמסירה את עצמה אם הקובץ
+  לא נמצא (onerror="this.remove()"), וחושפת מתחתיה שכבת גיבוי מעוצבת
+  (גרדיאנט + אייקון קווי). כך האתר לעולם לא נשבר גם אם קובץ חסר.
+
+  כדי להחליף תמונה — פשוט דרסו את הקובץ באותו שם. אין צורך לגעת בקוד.
+  חשוב: אחרי החלפת תמונה, עדכנו גם את מלל ה-alt שלה בקוד כך שיתאר
+  את מה שרואים בפועל (חשוב לנגישות ולקידום אורגני).
+
+      images/hero.jpg           — תרגול בתנוחת לוחם (תמונת ההירו)
+      images/about-limor.jpg    — הנחיה אישית / התאמת תנוחה
+      images/studio.jpg         — חלל הסטודיו
+      images/gallery-1.jpg      — גלריה: קבוצה במנוחה (המשבצת הגדולה)
+      images/gallery-2.jpg      — גלריה: כפיפה קדימה בישיבה
+      images/gallery-3.jpg      — גלריה: תרגול נשימה
+      images/gallery-4.jpg      — גלריה: שיעור קבוצתי, ידיים מורמות
+      images/gallery-5.jpg      — גלריה: תנוחת צד על המזרן
+      images/gallery-6.jpg      — גלריה: קבוצה במנוחה
+      images/gallery-7.jpg      — גלריה: תנוחת ישיבה
+      images/gallery-8.jpg      — גלריה: מבט מלמעלה על הקבוצה
+      images/retreat-1.jpg      — ריטריט: תרגול בגן פתוח
+      images/retreat-2.jpg      — ריטריט: מדיטציה בקבוצה
+      images/retreat-3.jpg      — ריטריט: תרגול בחוץ (שפת הים)
+      images/jewelry-1.jpg      — תכשיטים: טבעות זהב
+      images/jewelry-2.jpg      — תכשיטים: צמידי כסף
+
+  התמונות דחוסות ל-JPEG ברוחב 1000-1400px. כל התמונות מלבד ההירו
+  נטענות בעצלתיים (loading="lazy"). משקל כולל: ~2.6MB.
+
+  חשוב: הקופסאות מתאימות את עצמן לצורת הקובץ ואינן חותכות אותו
+  ליחס קבוע. ה-JS מודד את naturalWidth/naturalHeight של כל תמונה
+  וכותב אותם אל --nat-ratio, וה-CSS משתמש בזה דרך clamp(). לכן אפשר
+  להחליף תמונה לאורך בתמונה רוחבית בלי לגעת בקוד — המשבצת תתרחב.
+
+  ---------------------------------------------------------------------------
+  נכסי מותג
+  ---------------------------------------------------------------------------
+      images/logo-mark.png          — סמל המותג (Yoga מעל הקן הארוג), לכותרת
+      images/logo-lockup-light.png  — הלוקאפ המלא בגרסה לרקע כהה, לפוטר
+      favicon.svg / favicon.ico     — סמל מפושט של הקן: שני קווים מקוננים
+      favicon-16.png favicon-32.png    בגוון מרווה על רקע שמנת
+      apple-touch-icon.png          — 180×180, למסך הבית ב-iOS
+
+  ה-favicon הקודם היה SVG בתוך data-URI. Safari אינו תומך ב-SVG favicon
+  כלל, ולכן הלשונית נראתה ריקה. עכשיו יש .ico ו-PNG כנפילה־לאחור.
+  ============================================================================
+-->
 <html lang="he" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/logokamisha_copy.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Kamisha Boutique Yoga Studio - מורה יוגה אשטנגה-ויניאסה מוסמכת. שיעורי יוגה, סדנאות, ריטריטים ותוכנית ליווי גוף-נפש במרחב אינטימי ומעורר השראה." />
-    <meta name="keywords" content="יוגה, אשטנגה, ויניאסה, מדיטציה, יוגה טיפולית, מורה יוגה, שלווה, איזון פנימי, ריטריטים, סדנאות, Kamisha" />
-    <meta name="author" content="Kamisha" />
-    <meta name="theme-color" content="#353d35" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>סטודיו יוגה קמישה | Kamisha Boutique Yoga Studio · מעלה אדומים</title>
+  <meta name="description" content="סטודיו יוגה קמישה במעלה אדומים — מרחב אינטימי ומעורר השראה בהנחיית לימור, מורה לאשטנגה ויניאסה עם ניסיון של 20 שנה. תרגולים קבוצתיים ואישיים, סדנאות, ריטריטים וליווי גופנפש.">
+  <meta name="theme-color" content="#3E4A35">
+  <meta name="author" content="Kamisha Boutique Yoga Studio">
 
-    <!-- Preconnect to critical external origins -->
-    <link rel="preconnect" href="https://images.pexels.com" crossorigin />
-    <link rel="preconnect" href="https://eyotdvabnyowlmdqctsg.supabase.co" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="Kamisha Boutique Yoga Studio">
+  <meta property="og:title" content="סטודיו יוגה קמישה | מעלה אדומים">
+  <meta property="og:description" content="מרחב אינטימי ומעורר השראה במעלה אדומים. תרגולי אשטנגה ויניאסה קבוצתיים ואישיים, סדנאות, ריטריטים וליווי גופנפש.">
+  <meta property="og:image" content="images/hero.jpg">
 
-    <!-- Preload hero LCP image -->
-    <link
-      rel="preload"
-      as="image"
-      href="https://images.pexels.com/photos/3822622/pexels-photo-3822622.jpeg?auto=compress&cs=tinysrgb&w=1920&quality=75&fit=crop"
-      fetchpriority="high"
-    />
+  <!-- Google Fonts: Heebo בלבד (כותרות וטקסט) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Non-blocking font load -->
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@400;500&family=Dancing+Script:wght@400;600&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@400;500&family=Dancing+Script:wght@400;600&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
+  <!-- ==========================================================================
+       Favicon / אייקוני אפליקציה
+       קבצים אמיתיים בתיקיית השורש. ה-SVG הוא ברירת המחדל בדפדפנים מודרניים,
+       ה-.ico הוא נפילה־לאחור ל-Safari ולדפדפנים ישנים (הם אינם תומכים ב-SVG
+       favicon), וה-PNG-ים מכסים גדלים ספציפיים. הסמל הוא פישוט של סמל המותג
+       (הקן הארוג מהלוגו) — שני קווים מקוננים בגוון מרווה על רקע שמנת.
+       ========================================================================== -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-    <title>Kamisha - Boutique Yoga Studio</title>
+  <style>
+  /* ==========================================================================
+     1. Design tokens
+     ========================================================================== */
+  :root{
+    /* צבעים */
+    --sage-deep:#3E4A35;
+    --sage:#6E7F5F;
+    --sage-light:#A9B99A;
+    --sage-mist:#EDF1E6;
+    --cream:#FAF6EE;
+    --cream-alt:#F2EADA;
+    --terracotta:#C17F55;
+    --terracotta-dark:#A3623E;
+    --gold:#B7935B;
+    --charcoal:#2B2B24;
+    --charcoal-soft:#57574C;
 
-    <style>
-      html, body { margin: 0; padding: 0; background: #353d35; }
-      #root { min-height: 100vh; }
-      .initial-loader {
-        position: fixed;
-        inset: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: linear-gradient(135deg, #353d35 0%, #627462 50%, #80532a 100%);
-        z-index: 9999;
-        transition: opacity 0.5s ease;
-      }
-      .initial-loader.hidden { opacity: 0; pointer-events: none; }
-      .initial-loader__spinner {
-        width: 48px;
-        height: 48px;
-        border-radius: 50%;
-        border: 3px solid rgba(255, 255, 255, 0.25);
-        border-top-color: #fdf7f0;
-        animation: ldspin 0.9s linear infinite;
-      }
-      @keyframes ldspin { to { transform: rotate(360deg); } }
-    </style>
-  </head>
-  <body>
-    <div id="root">
-      <div class="initial-loader" id="initial-loader">
-        <div class="initial-loader__spinner" aria-label="Loading"></div>
+    /* --------------------------------------------------------------
+       טיפוגרפיה: Heebo בלבד — כותרות נבדלות במשקל, לא בגופן.
+
+       סולם אחד ביחס ~1.25 במקום חמישה clamp() בלתי־תלויים. כל מדרגה
+       גדולה בערך ב-25% מקודמתה, כך שההפרש בין כותרת משנה לטקסט גוף
+       נקרא כהיררכיה ולא כשתי וריאציות של אותו גודל.
+       -------------------------------------------------------------- */
+    --font:'Heebo', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+    --t-xs:12.5px;
+    --t-sm:clamp(14px, .9vw, 14.5px);
+    --t-body:clamp(16px, 1.02vw, 17px);
+    --t-lead:clamp(1.06rem, 1.35vw, 1.2rem);
+    --t-h4:clamp(1.12rem, 1.3vw, 1.2rem);
+    --t-h3:clamp(1.4rem, 2vw, 1.62rem);
+    --t-h2:clamp(1.95rem, 3.7vw, 2.9rem);
+    --t-h1:clamp(2.3rem, 5.4vw, 4rem);
+
+    /* גובה שורה — לעברית אין "זנבות" יורדים, ולכן היא צריכה שורה
+       צפופה יותר מלטינית באותו גודל. 1.85 היה רופף והפסקאות "צפו". */
+    --lh-body:1.72;
+    --lh-tight:1.24;
+    --lh-display:1.1;
+
+    /* --------------------------------------------------------------
+       פינות: שלוש מדרגות + pill, וכלל אחד לאיזו מדרגה שייך מה.
+         -sm  צ'יפים, תגיות, אריחי אייקון קטנים
+         -md  כרטיסים ושורות יצירת קשר
+         -lg  תמונות ומשטחים גדולים
+       -------------------------------------------------------------- */
+    --r-sm:10px;
+    --r-md:18px;
+    --r-lg:28px;
+    --r-pill:999px;
+
+    /* --------------------------------------------------------------
+       צללים דו־שכבתיים: שכבה הדוקה שמצמידה את האובייקט למשטח
+       ("contact shadow") ומעליה שכבה רחבה ורכה. שתיהן מוסטות כלפי
+       מטה בלבד — כך יש לאור כיוון אחד קבוע בכל העמוד במקום הילה
+       מרחפת. הגוון נלקח מהמרווה ולא משחור, כדי לא ללכלך את השמנת.
+       -------------------------------------------------------------- */
+    --sh-sm:
+      0 1px 2px rgba(62,74,53,.05),
+      0 3px 8px rgba(62,74,53,.05);
+    --sh-md:
+      0 2px 4px rgba(62,74,53,.05),
+      0 10px 24px rgba(62,74,53,.08);
+    --sh-lg:
+      0 3px 6px rgba(62,74,53,.06),
+      0 20px 44px rgba(62,74,53,.11);
+    --sh-xl:
+      0 4px 8px rgba(62,74,53,.07),
+      0 32px 70px rgba(62,74,53,.14);
+
+    /* --------------------------------------------------------------
+       סולם מרווחים — מדרגה אחת לכל צעד, ולא ערך אד־הוק לכל רכיב.
+       הבסיס הוא 4px; הצעדים מתרחבים ככל שעולים, כך שההפרש בין
+       מרווח פנימי של רכיב לבין מרווח בין מקטעים נשאר קריא.
+       -------------------------------------------------------------- */
+    --space-1:4px;
+    --space-2:8px;
+    --space-3:12px;
+    --space-4:16px;
+    --space-5:24px;
+    --space-6:32px;
+    --space-7:48px;
+    --space-8:64px;
+    --space-9:96px;
+    --space-10:128px;
+
+    /* מרווחים */
+    --sec-pad:clamp(64px, 9vw, 120px);
+    --gutter:clamp(20px, 4vw, 40px);
+    --maxw:1200px;
+
+    --header-h:76px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    /* עקומת ease-out-expo — יציאה רכה וארוכה, לתחושת פרימיום */
+    --ease-expo:cubic-bezier(.16,1,.3,1);
+  }
+
+  /* ==========================================================================
+     2. Reset & base
+     ========================================================================== */
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 16px); -webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:var(--font);
+    font-weight:400;
+    font-size:var(--t-body);
+    line-height:var(--lh-body);
+    color:var(--charcoal);
+    background:var(--cream);
+    overflow-x:hidden;
+  }
+  body.nav-open{overflow:hidden}
+
+  /* מרווח בין אותיות נקבע לפי הגודל, לא באופן אחיד: כיווץ שעוזר
+     לשורת תצוגה בת 64px רק מהדק את הספירות של האות העברית ב-19px. */
+  h1,h2,h3,h4{font-family:var(--font); color:var(--sage-deep); margin:0 0 .5em}
+  h1{font-size:var(--t-h1); font-weight:800; line-height:var(--lh-display); letter-spacing:-.024em}
+  h2{font-size:var(--t-h2); font-weight:800; line-height:var(--lh-tight); letter-spacing:-.018em}
+  h3{font-size:var(--t-h3); font-weight:700; line-height:1.3; letter-spacing:-.008em}
+  h4{font-size:var(--t-h4); font-weight:700; line-height:1.35; letter-spacing:0}
+  p{margin:0 0 1.1em}
+  p:last-child{margin-bottom:0}
+  a{color:var(--terracotta-dark); text-decoration:none; transition:color .25s var(--ease)}
+  a:hover{color:var(--terracotta)}
+  img{max-width:100%; display:block}
+  ul{margin:0; padding:0; list-style:none}
+  button{font:inherit; cursor:pointer; border:0; background:none; color:inherit}
+
+  /* מצב פוקוס נראה לכל אלמנט אינטראקטיבי */
+  a:focus-visible, button:focus-visible, iframe:focus-visible{
+    outline:3px solid var(--terracotta);
+    outline-offset:3px;
+    border-radius:6px;
+  }
+
+  ::selection{background:var(--sage-light); color:var(--sage-deep)}
+
+  /* ==========================================================================
+     3. Layout helpers
+     ========================================================================== */
+  .container{width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--gutter)}
+  .section{padding-block:var(--sec-pad); position:relative}
+  .section--alt{background:var(--cream-alt)}
+  .section--mist{background:var(--sage-mist)}
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+  /* כותרת מקטע */
+  .sec-head{max-width:720px; margin-inline:auto; text-align:center; margin-bottom:clamp(40px,5vw,64px)}
+  .sec-head p{color:var(--charcoal-soft); font-size:var(--t-lead); font-weight:400; max-width:46ch; margin-inline:auto}
+  .sec-head--start{text-align:start; margin-inline:0}
+  .sec-head--start p{margin-inline:0}
+
+  /* תווית מקטע — לא גלולה.
+
+     הגלולה הצבועה שמעל כל כותרת היא החתימה הכי מזוהה של עמוד נחיתה
+     גנרי, ובמיוחד כשהיא חוזרת בשמונה מקטעים ברצף. כאן היא יורדת
+     לתווית שקטה במרווה מעומעמת, והחרסית נשמרת לאייקון בלבד — כך
+     צבע ההדגשה מפסיק להופיע בכל מקום ונשאר זמין לקריאות לפעולה.
+
+     ה-.rule כבר לא פס גרדיאנט נפרד אלא קו שיער קצר שצמוד לתווית,
+     כך ששניהם נקראים כמחווה אחת מעל הכותרת במקום שני קישוטים. */
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:var(--space-2);
+    font-size:var(--t-xs); font-weight:600; letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--sage);
+    padding:0;
+    margin-bottom:var(--space-3);
+  }
+  .eyebrow .ico{font-size:1.05rem; color:var(--terracotta)}
+  .on-dark .eyebrow{color:var(--sage-light)}
+  .on-dark .eyebrow .ico{color:var(--sage-light)}
+
+  .rule{
+    width:34px; height:1px; border-radius:0;
+    background:var(--terracotta);
+    opacity:.55;
+    margin:0 auto var(--space-5);
+  }
+  .on-dark .rule{background:var(--sage-light); opacity:.5}
+  .sec-head--start .rule{margin-inline:0}
+
+  /* ==========================================================================
+     4. אייקונים (SVG sprite)
+     ========================================================================== */
+  .ico{
+    width:1em; height:1em; flex:none;
+    fill:none; stroke:currentColor; stroke-width:1.5;
+    stroke-linecap:round; stroke-linejoin:round;
+    vertical-align:-.14em;
+  }
+  .ico--fill{fill:currentColor; stroke:none}
+
+  /* ==========================================================================
+     5. כפתורים
+     ========================================================================== */
+  /* היררכיית כפתורים.
+
+     קודם כל כפתור ראשי בעמוד היה חרסית מלאה — כולל ארבעה כפתורים
+     זהים ברוחב מלא במקטע השיעורים. כשכל קריאה לפעולה צועקת באותה
+     עוצמה, אף אחת לא בולטת. עכשיו: חרסית מלאה שמורה לפעולה הראשית
+     של העמוד (הירו, באנר ה-CTA, יצירת קשר, חנות התכשיטים), והפעולות
+     שברמת הכרטיס יורדות ל---soft — אותו צבע, נפח נמוך יותר.
+
+     גם הריחוף השתנה: הרמה בלבד, בלי scale. ה-scale היה מותח מחדש
+     את הטקסט בכל ריחוף ויוצר ריצוד. */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2);
+    min-height:48px; padding:13px var(--space-6);
+    font-family:var(--font); font-size:var(--t-body); font-weight:500;
+    letter-spacing:-.005em;
+    border-radius:var(--r-pill);
+    text-align:center; white-space:nowrap;
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease), background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+  }
+  .btn .ico{font-size:1.12em}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+
+  .btn--primary{background:var(--terracotta); color:#fff; box-shadow:var(--sh-md)}
+  .btn--primary:hover{background:var(--terracotta-dark); color:#fff; box-shadow:var(--sh-lg)}
+
+  /* פעולה ברמת כרטיס: אותה משפחת צבע, נפח נמוך יותר */
+  .btn--soft{background:rgba(193,127,85,.15); color:#8E5334}
+  .btn--soft:hover{background:rgba(193,127,85,.24); color:#7C4629}
+
+  .btn--ghost{background:transparent; color:var(--sage-deep); border:1px solid var(--sage-light)}
+  .btn--ghost:hover{background:var(--sage-mist); color:var(--sage-deep); border-color:var(--sage)}
+
+  .btn--cream{background:var(--cream); color:var(--sage-deep); box-shadow:var(--sh-md)}
+  .btn--cream:hover{background:#fff; color:var(--sage-deep); box-shadow:var(--sh-lg)}
+
+  .btn--outline-light{background:transparent; color:var(--cream); border:1.5px solid rgba(250,246,238,.45)}
+  .btn--outline-light:hover{background:rgba(250,246,238,.12); color:#fff; border-color:rgba(250,246,238,.8)}
+
+  .btn--sm{min-height:44px; padding:11px var(--space-5); font-size:var(--t-sm)}
+  .btn--block{width:100%}
+
+  .btn--wa{background:#25806b; color:#fff; box-shadow:var(--sh-md)}
+  .btn--wa:hover{background:#1e6b59; color:#fff}
+
+  /* קישור טקסטואלי עם חץ */
+  .link-arrow{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:.95rem; font-weight:500; color:var(--sage-deep);
+    min-height:44px;
+  }
+  .link-arrow .ico{transition:transform .3s var(--ease)}
+  .link-arrow:hover{color:var(--terracotta-dark)}
+  .link-arrow:hover .ico{transform:translateX(-4px)}
+
+  /* ==========================================================================
+     6. קופסת תמונה (placeholder שניתן להחליף בתמונה אמיתית)
+     ========================================================================== */
+  /* --------------------------------------------------------------------
+     כיוון התמונה (orientation) — הקופסה מתאימה את עצמה לצורה האמיתית
+     של הקובץ במקום לחתוך כל תמונה לתוך יחס קבוע.
+
+     ה-JS קורא את naturalWidth/naturalHeight של כל תמונה ברגע שהיא
+     נטענת, כותב את היחס אל --nat-ratio על ה-.photo-box ומוסיף אחת
+     מהמחלקות is-landscape / is-square / is-portrait.
+
+     כל מקטע משתמש ב---nat-ratio דרך clamp() עם טווח שנקבע לו: כך תמונה
+     רחבה מקבלת טיפול רוחבי ותמונה לאורך נשארת לאורך, אבל שום תמונה
+     קיצונית לא הופכת לרצועה דקה או למגדל. ברירת המחדל (1) תקפה גם אם
+     ה-JS לא רץ או אם הקובץ חסר.
+     -------------------------------------------------------------------- */
+  .photo-box{
+    --nat-ratio:1;
+    position:relative; overflow:hidden;
+    border-radius:var(--r-lg);
+    background:var(--sage-mist);
+    isolation:isolate;
+  }
+  .photo-box img{
+    position:absolute; inset:0; z-index:2;
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .7s var(--ease);
+  }
+  /* כשהקופסה כבר בדיוק ביחס של התמונה, "cover" לא חותך דבר —
+     אבל object-position מוודא שגם בחיתוך שנשאר הראש לא נקטע. */
+  .photo-box.is-portrait img{object-position:50% 38%}
+  .photo-box.is-landscape img{object-position:50% 45%}
+
+  /* קופסה שמצייתת במלואה ליחס האמיתי של הקובץ */
+  .photo-box--natural{aspect-ratio:var(--nat-ratio)}
+  .photo-box__fallback{
+    position:absolute; inset:0; z-index:1;
+    display:flex; align-items:center; justify-content:center;
+    background:
+      radial-gradient(120% 90% at 78% 12%, rgba(255,255,255,.42), transparent 58%),
+      radial-gradient(95% 80% at 12% 88%, rgba(193,127,85,.3), transparent 62%),
+      linear-gradient(145deg, #E2EAD5 0%, #C7D7B3 46%, #E0CFB2 100%);
+  }
+  .photo-box__fallback .ico{
+    width:38%; height:38%; max-width:120px; max-height:120px;
+    color:var(--sage-deep); opacity:.42; stroke-width:1;
+  }
+  .photo-box--dark .photo-box__fallback{
+    background:
+      radial-gradient(110% 90% at 80% 10%, rgba(169,185,154,.3), transparent 60%),
+      linear-gradient(150deg, #47543C 0%, #35402D 55%, #4C5A40 100%);
+  }
+  .photo-box--dark .photo-box__fallback .ico{color:var(--sage-light); opacity:.55}
+  .photo-box--warm .photo-box__fallback{
+    background:
+      radial-gradient(110% 90% at 20% 15%, rgba(255,255,255,.5), transparent 60%),
+      linear-gradient(150deg, #F0DFC8 0%, #E6C9A8 50%, #D9B48D 100%);
+  }
+  .photo-box--warm .photo-box__fallback .ico{color:var(--terracotta-dark); opacity:.45}
+
+  .photo-box.is-zoom:hover img{transform:scale(1.06)}
+
+  /* צורה אורגנית לתמונות מפתח */
+  .photo-box--organic{border-radius:52% 48% 44% 56% / 46% 52% 48% 54%}
+
+  /* ==========================================================================
+     7. אנימציות כניסה
+     ========================================================================== */
+  .reveal{
+    opacity:0;
+    transform:translateY(34px) scale(.97);
+    transition:opacity 1.05s var(--ease-expo), transform 1.05s var(--ease-expo);
+    will-change:opacity, transform;
+  }
+  .reveal.is-visible{opacity:1; transform:translateY(0) scale(1)}
+
+  /* פס התקדמות גלילה — נצמד לקצה העליון של המסך ומתמלא מימין לשמאל */
+  .scroll-progress{
+    position:fixed; inset-block-start:0; inset-inline:0; z-index:105;
+    height:3px; pointer-events:none;
+  }
+  .scroll-progress__bar{
+    display:block; height:100%; width:100%;
+    transform:scaleX(0); transform-origin:right center;
+    background:linear-gradient(90deg, var(--gold), var(--terracotta) 45%, var(--sage));
+    will-change:transform;
+  }
+
+  @keyframes float-bob{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-14px)}
+  }
+  .floaty{animation:float-bob 7s ease-in-out infinite}
+  .floaty--slow{animation-duration:10s}
+  .floaty--delay{animation-delay:-3.5s}
+
+  /* עיטורים רכים ברקע */
+  .blob{position:absolute; border-radius:50%; filter:blur(60px); pointer-events:none; z-index:0}
+
+  /* ==========================================================================
+     8. Header + ניווט
+     ========================================================================== */
+  .site-header{
+    position:fixed; inset-block-start:0; inset-inline:0; z-index:100;
+    min-height:var(--header-h);
+    display:flex; align-items:center;
+    transition:box-shadow .35s var(--ease), min-height .35s var(--ease);
+  }
+  /* חשוב: ה-blur יושב על שכבת ::before נפרדת ולא על ה-header עצמו,
+     כדי לא ליצור containing block חדש שילכוד אלמנטים fixed. */
+  .site-header::before{
+    content:''; position:absolute; inset:0; z-index:-1;
+    background:rgba(250,246,238,.82);
+    backdrop-filter:blur(14px) saturate(1.4);
+    -webkit-backdrop-filter:blur(14px) saturate(1.4);
+    opacity:0; transition:opacity .35s var(--ease);
+  }
+  .site-header.is-scrolled::before{opacity:1}
+  .site-header.is-scrolled{box-shadow:0 4px 24px rgba(62,74,53,.09)}
+
+  .header-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; width:100%}
+
+  /* הלוגו האמיתי של המותג (סמל "Yoga" מעל הקן הארוג), לצד שם הסטודיו
+     שנקבע ב-Heebo. הסמל נשלח ברזולוציה כפולה כדי להישאר חד במסכי retina. */
+  .logo{display:flex; align-items:center; gap:12px; flex:none}
+  .logo__mark{
+    width:auto; height:52px; flex:none;
+    display:block;
+    transition:height .35s var(--ease);
+  }
+  .site-header.is-scrolled .logo__mark{height:44px}
+  .logo__text{display:flex; flex-direction:column; line-height:1.15}
+  .logo__name{font-family:var(--font); font-size:1.06rem; font-weight:800; color:var(--sage-deep); letter-spacing:.01em}
+  .logo__sub{font-size:.62rem; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--terracotta-dark)}
+
+  .nav{display:flex; align-items:center; gap:4px}
+  .nav a{
+    display:flex; align-items:center; min-height:44px; padding:9px 13px;
+    font-size:.95rem; font-weight:400; color:var(--charcoal);
+    border-radius:var(--r-pill);
+    transition:color .25s var(--ease), background-color .25s var(--ease);
+  }
+  .nav a:hover{color:var(--sage-deep); background:rgba(169,185,154,.2)}
+  .nav a.is-active{color:var(--sage-deep); font-weight:600; background:rgba(169,185,154,.24)}
+
+  .header-cta{flex:none}
+
+  /* כפתור המבורגר */
+  .burger{
+    display:none;
+    width:46px; height:46px; flex:none;
+    border-radius:var(--r-sm);
+    place-items:center;
+    background:rgba(169,185,154,.18);
+  }
+  .burger__lines{position:relative; width:22px; height:15px}
+  .burger__lines span{
+    position:absolute; inset-inline:0; height:2px; border-radius:2px;
+    background:var(--sage-deep);
+    transition:transform .35s var(--ease), opacity .25s var(--ease), top .35s var(--ease);
+  }
+  .burger__lines span:nth-child(1){top:0}
+  .burger__lines span:nth-child(2){top:6.5px}
+  .burger__lines span:nth-child(3){top:13px}
+  .burger.is-open .burger__lines span:nth-child(1){top:6.5px; transform:rotate(45deg)}
+  .burger.is-open .burger__lines span:nth-child(2){opacity:0; transform:scaleX(.4)}
+  .burger.is-open .burger__lines span:nth-child(3){top:6.5px; transform:rotate(-45deg)}
+
+  /* מגירת ניווט למובייל */
+  .nav-overlay{
+    position:fixed; inset:0; z-index:110;
+    background:rgba(43,43,36,.55);
+    opacity:0; visibility:hidden;
+    transition:opacity .35s var(--ease), visibility .35s;
+    -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+  }
+  .nav-overlay.is-open{opacity:1; visibility:visible}
+
+  .drawer{
+    position:fixed; inset-block:0; inset-inline-end:0; z-index:120;
+    width:min(84vw, 330px); height:100%;
+    display:flex; flex-direction:column;
+    padding:22px var(--gutter) 32px;
+    background:var(--cream);
+    box-shadow:-20px 0 60px rgba(43,43,36,.22);
+    transform:translateX(105%);
+    transition:transform .42s var(--ease);
+    overflow-y:auto;
+  }
+  html[dir="rtl"] .drawer{transform:translateX(-105%)}
+  .drawer.is-open, html[dir="rtl"] .drawer.is-open{transform:translateX(0)}
+
+  .drawer__top{display:flex; align-items:center; justify-content:space-between; margin-bottom:26px}
+  .drawer__close{width:44px; height:44px; display:grid; place-items:center; border-radius:var(--r-sm); font-size:20px; color:var(--sage-deep); background:rgba(169,185,154,.18)}
+  .drawer nav{display:flex; flex-direction:column; gap:2px}
+  .drawer nav a{
+    display:flex; align-items:center; gap:12px;
+    min-height:52px; padding:8px 12px;
+    font-size:1.06rem; color:var(--charcoal);
+    border-radius:var(--r-md);
+  }
+  .drawer nav a::before{content:''; width:6px; height:6px; border-radius:50%; background:var(--sage-light); flex:none; transition:transform .25s var(--ease)}
+  .drawer nav a:hover{background:var(--sage-mist); color:var(--sage-deep)}
+  .drawer nav a:hover::before{transform:scale(1.6); background:var(--terracotta)}
+  .drawer__foot{margin-top:auto; padding-top:26px; display:flex; flex-direction:column; gap:10px}
+  .drawer__contact{font-size:.9rem; color:var(--charcoal-soft); display:flex; align-items:center; gap:8px}
+
+  /* ==========================================================================
+     9. Hero
+     ========================================================================== */
+  .hero{
+    position:relative; overflow:hidden;
+    padding-block:calc(var(--header-h) + clamp(48px,7vw,86px)) var(--sec-pad);
+    background:
+      radial-gradient(90% 70% at 92% 4%, rgba(169,185,154,.34), transparent 62%),
+      radial-gradient(70% 60% at 2% 96%, rgba(193,127,85,.16), transparent 60%),
+      var(--cream);
+  }
+  .hero__grid{
+    display:grid; grid-template-columns:1.02fr .98fr;
+    gap:clamp(34px,5vw,72px); align-items:center;
+    position:relative; z-index:2;
+  }
+  .hero h1{margin-bottom:.4em}
+  .hero__lead{font-size:var(--t-lead); font-weight:400; color:var(--charcoal-soft); max-width:34ch; margin-bottom:var(--space-7)}
+  .hero__actions{display:flex; flex-wrap:wrap; gap:14px}
+
+  .hero__art{position:relative}
+  /* צורה אורגנית שמתרחבת אם תמונת ההירו רוחבית ומתארכת אם היא לאורך */
+  .hero__photo{aspect-ratio:clamp(.8, var(--nat-ratio), 1.35); box-shadow:var(--sh-xl)}
+  .hero__ring{
+    position:absolute; inset:-26px;
+    border:1.5px dashed rgba(169,185,154,.55);
+    border-radius:52% 48% 44% 56% / 46% 52% 48% 54%;
+    z-index:-1; pointer-events:none;
+  }
+  .hero-badge{
+    position:absolute; z-index:3;
+    display:flex; align-items:center; gap:12px;
+    padding:13px 18px;
+    background:rgba(255,255,255,.94);
+    border-radius:var(--r-md);
+    box-shadow:var(--sh-lg);
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  }
+  .hero-badge__ico{
+    width:38px; height:38px; flex:none; display:grid; place-items:center;
+    border-radius:var(--r-sm); background:var(--sage-mist); color:var(--sage-deep); font-size:20px;
+  }
+  .hero-badge b{display:block; font-family:var(--font); font-size:1rem; color:var(--sage-deep); font-weight:700; line-height:1.3}
+  .hero-badge span{font-size:.79rem; color:var(--charcoal-soft); line-height:1.4}
+  .hero-badge--a{inset-block-end:34px; inset-inline-start:-26px}
+  .hero-badge--b{inset-block-start:26px; inset-inline-end:-22px}
+
+  .hero__blob-1{width:340px; height:340px; background:rgba(169,185,154,.34); inset-block-start:-90px; inset-inline-end:-70px}
+  .hero__blob-2{width:280px; height:280px; background:rgba(193,127,85,.16); inset-block-end:-110px; inset-inline-start:-90px}
+
+  /* ==========================================================================
+     10. אודות
+     ========================================================================== */
+  .about__grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(34px,5vw,72px); align-items:center}
+  .about__art{position:relative}
+  .about__photo{aspect-ratio:clamp(.72, var(--nat-ratio), 1.1); border-radius:var(--r-lg); box-shadow:var(--sh-lg)}
+  .about__frame{
+    position:absolute; inset-block:26px -20px; inset-inline:-20px 26px;
+    border:1.5px solid var(--sage-light); border-radius:var(--r-lg);
+    z-index:-1;
+  }
+  .about__text p{color:var(--charcoal-soft); font-weight:400; max-width:64ch}
+  .about__text p strong{font-weight:500; color:var(--charcoal)}
+
+  .quote{
+    position:relative;
+    margin:32px 0;
+    padding:26px 30px;
+    background:var(--sage-mist);
+    border-radius:var(--r-lg);
+    border-inline-start:4px solid var(--terracotta);
+  }
+  .quote p{
+    font-family:var(--font); font-size:clamp(1.08rem,1.7vw,1.3rem);
+    font-weight:600; color:var(--sage-deep); line-height:1.6; margin:0;
+  }
+  .quote .ico{position:absolute; inset-block-start:14px; inset-inline-end:18px; font-size:34px; color:var(--sage-light); opacity:.55}
+
+  .badges{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+  .badge{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:11px 18px;
+    background:#fff; border:1px solid rgba(169,185,154,.5);
+    border-radius:var(--r-pill);
+    font-size:.92rem; font-weight:500; color:var(--sage-deep);
+    box-shadow:var(--sh-sm);
+  }
+  .badge .ico{color:var(--terracotta); font-size:1.15em}
+
+  /* ==========================================================================
+     11. הסטודיו (מקטע כהה)
+     ========================================================================== */
+  .studio{
+    background:linear-gradient(155deg, #46523B 0%, var(--sage-deep) 52%, #33402C 100%);
+    color:rgba(250,246,238,.86);
+    overflow:hidden;
+  }
+  .studio h2, .studio h3{color:var(--cream)}
+  .studio__grid{display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(34px,5vw,72px); align-items:center; position:relative; z-index:2}
+  .studio p{font-weight:400; max-width:60ch}
+  .studio__art{position:relative}
+  .studio__photo{aspect-ratio:clamp(.75, var(--nat-ratio), 1.5); border-radius:var(--r-lg); box-shadow:var(--sh-xl)}
+  .studio__blob{width:420px; height:420px; background:rgba(169,185,154,.18); inset-block-start:-140px; inset-inline-start:-120px}
+
+  /* ==========================================================================
+     12. גלריה
+     ========================================================================== */
+  /* גלריה — פסיפס שמכבד את צורת התמונה.
+
+     המבנה הישן היה מוזאיקה עם משבצות בגודל קבוע (חלקן ביחס 3:1), וכל
+     התמונות נדחסו לתוכן ב-object-fit:cover. בפועל רוב הצילומים של
+     הסטודיו הם 3:4 לאורך, כך שמשבצת רחבה זרקה עד 75% מגובה התמונה.
+
+     כאן כל אריח מקבל את היחס האמיתי שלו, וה-JS מחשב לו span של שורות
+     על גבי רשת עם יחידת שורה דקה (masonry). תמונה רוחבית מקבלת משבצת
+     ברוחב כפול — טיפול רוחבי אמיתי במקום חיתוך לתוך חור צר. */
+  .gallery-grid{
+    display:grid;
+    gap:var(--space-3);
+    grid-template-columns:repeat(4,1fr);
+    align-items:start;
+  }
+  /* מצב masonry — מופעל בידי ה-JS אחרי שכל התמונות נמדדו */
+  .gallery-grid.is-masonry{grid-auto-rows:var(--masonry-row,6px)}
+  .gallery-grid .photo-box{
+    width:100%;
+    aspect-ratio:var(--nat-ratio);
+    box-shadow:var(--sh-sm);
+  }
+  /* תמונה רוחבית תופסת שתי עמודות */
+  .gallery-grid .photo-box.is-landscape{grid-column:span 2}
+  /* אריח פותח — רחב פי שניים, כדי שלגלריה יהיה מוקד ולא משטח
+     אחיד של שמונה אריחים זהים. הוא גדל, לא נחתך: היחס שלו נשאר
+     היחס האמיתי של הקובץ. */
+  .gallery-grid .photo-box:first-child{grid-column:span 2}
+  /* מצב נפילה־לאחור: בלי JS הרשת עדיין תקינה, רק ללא שילוב הגבהים */
+  .gallery-grid:not(.is-masonry) .photo-box{aspect-ratio:3/4}
+  .gallery-grid .photo-box::after{
+    content:''; position:absolute; inset:0; z-index:3;
+    background:linear-gradient(to top, rgba(43,43,36,.18), transparent 52%);
+    opacity:0; transition:opacity .4s var(--ease);
+  }
+  .gallery-grid .photo-box:hover::after{opacity:1}
+  .gallery-grid .photo-box:hover{box-shadow:var(--sh-md)}
+
+  /* ==========================================================================
+     13. שיעורים ופעילויות
+     ========================================================================== */
+  .classes-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:var(--space-5)}
+
+  /* כרטיס שיעור.
+
+     קודם זה היה בדיוק אותו אובייקט כמו כרטיס ההמלצה: לבן, מסגרת
+     מרווה, פינה 32, צל רך — כרטיס ברירת המחדל של כל ספריית רכיבים.
+     כאן הוא מקבל זהות משלו: משטח לבן חם, קו שיער בחרסית לאורך הקצה
+     העליון שנדלק בריחוף, ובלי אריח האייקון.
+
+     אריח 60×60 בגוון מנטה עם אייקון קווי בפנים הוא הפריט הכי
+     "תבניתי" בעמוד. האייקון עצמו נשאר — הוא רק יוצא מהקופסה,
+     גדל, ויושב ישירות על המשטח לצד הכותרת. */
+  .class-card{
+    position:relative;
+    display:flex; flex-direction:column;
+    padding:var(--space-6);
+    background:#FFFDF9;
+    border:1px solid rgba(169,185,154,.3);
+    border-radius:var(--r-md);
+    box-shadow:var(--sh-sm);
+    overflow:hidden;
+    transition:transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
+  }
+  .class-card::before{
+    content:''; position:absolute; inset-block-start:0; inset-inline:0;
+    height:2px; background:var(--terracotta);
+    transform:scaleX(0); transform-origin:right center;
+    transition:transform .5s var(--ease-expo);
+  }
+  .class-card:hover{transform:translateY(-4px); box-shadow:var(--sh-md); border-color:var(--sage-light)}
+  .class-card:hover::before{transform:scaleX(1)}
+  .class-card__ico{
+    width:auto; height:auto; flex:none;
+    display:block;
+    background:none; color:var(--sage);
+    font-size:34px; margin-bottom:var(--space-4);
+    transition:color .4s var(--ease);
+  }
+  .class-card:hover .class-card__ico{color:var(--terracotta)}
+  .class-card h3{margin-bottom:var(--space-2)}
+  .class-card__desc{color:var(--charcoal-soft); font-weight:400; margin-bottom:var(--space-5)}
+  .tags{display:flex; flex-wrap:wrap; gap:var(--space-2); margin-bottom:var(--space-5)}
+  .tag{
+    display:inline-flex; align-items:center; gap:var(--space-2);
+    padding:5px var(--space-3);
+    background:rgba(169,185,154,.16); color:var(--sage-deep);
+    border-radius:var(--r-sm);
+    font-size:var(--t-sm); font-weight:500;
+  }
+  .tag .ico{font-size:.95em; color:var(--sage)}
+  /* הפעולות נצמדות לתחתית רק כשיש מה למלא; ה-gap קובע את המרווח
+     במקום ריק שנוצר מ-margin-top:auto בכרטיס קצר. */
+  .class-card__actions{margin-top:auto; padding-top:var(--space-2); display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-3)}
+  .class-card__actions .btn{flex:1 1 auto}
+
+  /* ==========================================================================
+     14. ריטריטים
+     ========================================================================== */
+  /* היה align-items:center מול עמודת תמונות גבוהה בהרבה, מה שהותיר
+     כ-300px של ריק מעל הטקסט. יישור לראש מצמיד את שתי העמודות. */
+  .retreats__grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(34px,5vw,66px); align-items:start}
+  /* תמונות הריטריט — התמונה הראשית ביחס הטבעי שלה, והזוג שמתחתיה
+     בשורה אחת בגובה שווה שבה *הרוחב* של כל תמונה נגזר מהיחס שלה.
+     כך שתי תמונות בכיוונים שונים יושבות זו לצד זו בלי חיתוך ובלי
+     תחתית משוננת: הרוחבית מקבלת משבצת רחבה, זו שלאורך משבצת צרה. */
+  .retreat-photos{display:flex; flex-direction:column; gap:var(--space-3)}
+  .retreat-photos figure{margin:0; position:relative; min-width:0}
+  .retreat-photos__pair{display:flex; gap:var(--space-3); align-items:flex-start}
+  .retreat-photos__pair figure{flex:var(--nat-ratio,1) 1 0; min-width:0}
+  .retreat-photos .photo-box{box-shadow:var(--sh-md)}
+  .retreat-photos__lead .photo-box{aspect-ratio:clamp(1.1, var(--nat-ratio), 2)}
+  .retreat-photos__pair .photo-box{aspect-ratio:var(--nat-ratio)}
+  .retreat-photos figcaption{
+    margin-top:var(--space-2); font-size:var(--t-sm); color:var(--charcoal-soft); text-align:center; font-weight:400;
+  }
+  .retreats__text p{color:var(--charcoal-soft); font-weight:400; max-width:60ch}
+  /* ארבע תגיות ברוחב הזה נשברו 3+1 והשאירו תגית יתומה בשורה משלה.
+     רשת 2×2 הופכת את זה לבלוק מכוון. */
+  .retreats .tags{display:grid; grid-template-columns:repeat(2,max-content); margin-top:var(--space-6); margin-bottom:0; gap:var(--space-2)}
+  .retreats .tag{background:#fff; border:1px solid rgba(169,185,154,.45); padding:7px var(--space-4); font-size:var(--t-sm)}
+
+  /* ==========================================================================
+     15. תכשיטים
+     ========================================================================== */
+  .jewelry{
+    background:linear-gradient(160deg, var(--cream) 0%, #F6EEE0 60%, #F1E4D2 100%);
+    overflow:hidden;
+  }
+  /* כאן עמודת התמונות היא הנמוכה מהשתיים (בניגוד לריטריטים), ולכן
+     מירכוז הוא שמצמיד אותה לטקסט במקום להשאיר אותה תלויה בראש. */
+  .jewelry__grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(34px,5vw,66px); align-items:center; position:relative; z-index:2}
+  /* אותו עיקרון כמו בריטריטים: גובה שווה, רוחב לפי היחס האמיתי.
+     jewelry-1 היא תמונה רוחבית (16:9 בערך) שנחתכה קודם לתוך 3:4
+     ואיבדה כמעט 60% מהרוחב — כולל הכיתוב שעל הטבעות. */
+  .jewelry__photos{display:flex; gap:var(--space-3); align-items:flex-start}
+  .jewelry__photos .photo-box{flex:var(--nat-ratio,1) 1 0; min-width:0; aspect-ratio:var(--nat-ratio); box-shadow:var(--sh-lg)}
+  .jewelry__photos .photo-box:nth-child(2){margin-block-start:var(--space-6)}
+  .jewelry__sub{
+    font-family:var(--font); font-size:1.06rem; font-weight:600;
+    color:var(--terracotta-dark); margin-bottom:1.2em;
+  }
+  .jewelry__text p{color:var(--charcoal-soft); font-weight:400; max-width:58ch}
+  .jewelry__blob{width:360px; height:360px; background:rgba(183,147,91,.18); inset-block-end:-140px; inset-inline-end:-110px}
+
+  /* ==========================================================================
+     16. המלצות
+     ========================================================================== */
+  /* פריסת ההמלצות — עמודות masonry, לא רשת נוקשה.
+
+     שמונה המלצות באורכים קיצוניים (מ"מרחב של טוב" ועד פסקה שלמה) לא
+     יושבות יפה ברשת עם שורות בגובה אחיד: הכרטיס הקצר נמתח לגובה
+     הכרטיס הארוך ונוצר בור לבן. בעמודות, כל כרטיס גבוה בדיוק כמו
+     הציטוט שבו — וההפרש בין הכרטיסים הופך לקצב במקום לתקלה.
+     גם ה"8 לא מתחלק ב-3" נעלם: אין שורות, יש זרימה. */
+  .testi-grid{
+    columns:3;
+    column-gap:var(--space-5);
+  }
+  .testi-grid > .testi{
+    break-inside:avoid;
+    -webkit-column-break-inside:avoid;
+    margin-bottom:var(--space-5);
+  }
+  /* כרטיס המלצה.
+
+     המלצה היא קול של אדם, לא מוצר בקטלוג — ולכן היא לא צריכה להיראות
+     כמו כרטיס השיעור. במקום קופסה לבנה מוגבהת: משטח שמנת שטוח שיושב
+     על רקע המרווה של המקטע, עם קו שיער בחרסית בקצה הפותח. הציטוט
+     עצמו הוא הכותרת של הכרטיס — גדול יותר, בגוון הטקסט המלא — והשם
+     יורד לשורת חתימה שקטה.
+
+     הכוכבים ירדו לגודל ולעוצמה שלא מתחרים בציטוט: על ציטוט בן שלוש
+     מילים, חמישה כוכבים בגודל מלא היו הדבר הרועש ביותר בכרטיס. */
+  .testi{
+    position:relative;
+    display:flex; flex-direction:column;
+    padding:var(--space-6);
+    background:var(--cream);
+    border:0;
+    border-inline-start:2px solid rgba(193,127,85,.55);
+    border-radius:var(--r-sm);
+    box-shadow:var(--sh-sm);
+    transition:transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
+  }
+  .testi:hover{transform:translateY(-3px); box-shadow:var(--sh-md); border-inline-start-color:var(--terracotta)}
+  .stars{display:flex; gap:2px; color:var(--gold); font-size:13px; margin-bottom:var(--space-4); opacity:.9}
+  .testi__body{flex:1}
+  .testi__quote{
+    color:var(--charcoal);
+    font-size:var(--t-h4); font-weight:400;
+    line-height:1.55; letter-spacing:-.006em;
+    margin-bottom:var(--space-5);
+  }
+  .testi__avatar{
+    width:34px; height:34px; flex:none; display:grid; place-items:center;
+    border-radius:50%;
+    background:rgba(169,185,154,.28);
+    color:var(--sage-deep); font-family:var(--font); font-size:var(--t-sm); font-weight:700;
+  }
+
+  /* שורת השם. בדסקטופ — שורה סטטית בתחתית הכרטיס.
+     במובייל — כותרת אקורדיון לחיצה (ראו media query). */
+  .testi__head{
+    display:flex; align-items:center; gap:var(--space-3); width:100%;
+    margin:0; padding:0;
+    border-top:0;
+    background:none; font:inherit; color:inherit; text-align:start;
+    cursor:default;
+  }
+  .testi__head:disabled{cursor:default; opacity:1; color:inherit}
+  .testi__id{min-width:0}
+  .testi__id b{display:block; font-weight:600; color:var(--sage-deep); font-size:var(--t-sm); letter-spacing:.01em}
+  .stars--sm{display:none}
+  .testi__chev{display:none}
+
+  /* ==========================================================================
+     17. באנר CTA
+     ========================================================================== */
+  /* הגרדיאנט הקודם רץ מרווה כהה אל #7C8D6C, ומעליו ישב blob חרסית
+     מטושטש — הצירוף ייצר כתם זית־חום עכור בפינה. עכשיו זהו מעבר
+     טונאלי בתוך המרווה בלבד, והחום נכנס רק כזוהר עדין וממוקד. */
+  .cta-band{
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(120% 100% at 78% 0%, rgba(169,185,154,.22), transparent 58%),
+      linear-gradient(150deg, #46523C 0%, var(--sage-deep) 48%, #333E2B 100%);
+    color:var(--cream);
+    text-align:center;
+  }
+  .cta-band h2{color:var(--cream); margin-bottom:.4em}
+  .cta-band p{font-weight:400; color:rgba(250,246,238,.82); max-width:44ch; margin-inline:auto; margin-bottom:var(--space-7); font-size:var(--t-lead)}
+  .cta-band__inner{position:relative; z-index:2}
+  .cta-band .blob{filter:blur(70px)}
+  .cta-band__blob-1{width:400px; height:400px; background:rgba(169,185,154,.16); inset-block-start:-180px; inset-inline-start:-100px}
+  .cta-band__blob-2{width:300px; height:300px; background:rgba(193,127,85,.14); inset-block-end:-170px; inset-inline-end:-90px}
+  .cta-band__actions{display:flex; flex-wrap:wrap; gap:14px; justify-content:center}
+
+  /* ==========================================================================
+     18. יצירת קשר
+     ========================================================================== */
+  .contact__grid{display:grid; grid-template-columns:.95fr 1.05fr; gap:clamp(34px,4.5vw,60px); align-items:start}
+  .contact__lead{color:var(--charcoal-soft); font-weight:400; margin-bottom:var(--space-6); max-width:46ch}
+  /* שורות יצירת קשר — רשימה אחת מחולקת בקווי שיער, לא שלושה
+     כרטיסים לבנים מרחפים. שלוש שורות של אותו סוג מידע הן רשימה;
+     הפיכתן לשלוש קופסאות מוגבהות נותנת לכל אחת משקל שאין לה.
+     גם כאן ירד אריח האייקון המרובע, כמו בכרטיס השיעור. */
+  .contact-list{
+    display:flex; flex-direction:column;
+    margin-bottom:var(--space-6);
+    border-block-start:1px solid rgba(169,185,154,.34);
+  }
+  .contact-item{
+    display:flex; align-items:center; gap:var(--space-4);
+    padding:var(--space-4) var(--space-2);
+    background:none;
+    border:0;
+    border-block-end:1px solid rgba(169,185,154,.34);
+    border-radius:0;
+    transition:padding-inline-start .3s var(--ease), color .3s var(--ease);
+  }
+  a.contact-item:hover{padding-inline-start:var(--space-4)}
+  a.contact-item:hover .contact-item__ico{color:var(--terracotta)}
+  .contact-item__ico{
+    width:auto; height:auto; flex:none; display:block;
+    background:none; color:var(--sage); font-size:22px;
+    transition:color .3s var(--ease);
+  }
+  .contact-item__body{min-width:0}
+  .contact-item__body span{display:block; font-size:var(--t-xs); letter-spacing:.1em; text-transform:uppercase; color:var(--sage); font-weight:600}
+  .contact-item__body b{display:block; font-size:var(--t-body); font-weight:500; color:var(--charcoal); word-break:break-word; direction:ltr; text-align:start; margin-top:2px}
+  .contact-item__body b.rtl{direction:rtl}
+  .contact__actions{display:flex; flex-wrap:wrap; gap:var(--space-3)}
+
+  .map-wrap{
+    position:relative; overflow:hidden;
+    border-radius:var(--r-lg);
+    box-shadow:var(--sh-md);
+    border:1px solid rgba(169,185,154,.4);
+    background:var(--sage-mist);
+    min-height:340px;
+  }
+  .map-wrap iframe{display:block; width:100%; height:100%; min-height:460px; border:0; filter:saturate(.92)}
+  /* הערה: אין שכבת-על מעל המפה — כדי לא להסתיר את הלוגו ואת קרדיטי
+     המפה של Google, כפי שנדרש בתנאי השימוש שלהם. */
+
+  /* ==========================================================================
+     19. פוטר
+     ========================================================================== */
+  .site-footer{background:var(--sage-deep); color:rgba(250,246,238,.7); padding-block:clamp(48px,6vw,72px) 0}
+  .site-footer h4{color:var(--cream); font-size:1rem; letter-spacing:.02em; margin-bottom:18px}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1.3fr; gap:clamp(28px,4vw,56px)}
+  /* בפוטר מוצג הלוקאפ המלא של המותג בגרסת "על רקע כהה" (הקווים החמים
+     והתגית הומרו לגוון שמנת כדי לעמוד בניגודיות מול המרווה הכהה). */
+  .footer-lockup{display:block; width:auto; height:126px; margin-bottom:6px}
+  .footer-about{margin-top:var(--space-4); font-size:var(--t-sm); font-weight:400; max-width:34ch}
+  .footer-links{display:flex; flex-direction:column; gap:2px}
+  .footer-links a{color:rgba(250,246,238,.72); font-size:.95rem; padding:10px 0; display:flex; align-items:center; min-height:44px}
+  .footer-links a:hover{color:var(--cream)}
+  .footer-contact{display:flex; flex-direction:column; gap:12px}
+  .footer-contact a, .footer-contact p{display:flex; align-items:center; gap:11px; color:rgba(250,246,238,.72); font-size:.95rem; margin:0; min-height:44px}
+  .footer-contact a:hover{color:var(--cream)}
+  .footer-contact .ico{color:var(--sage-light); font-size:18px; flex:none}
+  .footer-contact .ltr{direction:ltr}
+  .footer-bottom{
+    margin-top:clamp(36px,4vw,54px); padding-block:22px;
+    border-top:1px solid rgba(250,246,238,.14);
+    font-size:.86rem; text-align:center; color:rgba(250,246,238,.55);
+  }
+
+  /* כפתור WhatsApp צף */
+  .wa-float{
+    position:fixed; inset-block-end:22px; inset-inline-start:22px; z-index:90;
+    width:56px; height:56px; display:grid; place-items:center;
+    border-radius:50%;
+    background:#25806b; color:#fff; font-size:27px;
+    box-shadow:0 10px 28px rgba(37,128,107,.4);
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .wa-float:hover{transform:scale(1.08); color:#fff; box-shadow:0 14px 34px rgba(37,128,107,.5)}
+
+  /* ==========================================================================
+     20. Responsive
+     ========================================================================== */
+  @media (max-width:1080px){
+    .nav a{padding:9px 10px; font-size:.9rem}
+    .testi-grid{columns:2}
+  }
+
+  @media (max-width:940px){
+    :root{--header-h:70px}
+    .nav, .header-cta{display:none}
+    .burger{display:grid}
+
+    .hero__grid,
+    .about__grid,
+    .studio__grid,
+    .retreats__grid,
+    .jewelry__grid,
+    .contact__grid{grid-template-columns:1fr}
+
+    .hero__art{order:-1; max-width:440px; margin-inline:auto; width:100%}
+    /* גם במובייל התמונה שומרת על הכיוון שלה, רק בטווח צר יותר
+       כדי שתמונה רוחבית לא תתכווץ לרצועה ברוחב מסך אחד. */
+    .hero__photo{aspect-ratio:clamp(.85, var(--nat-ratio), 1.15)}
+    .about__art{max-width:400px; margin-inline:auto; width:100%}
+    .about__frame{inset-block:20px -14px; inset-inline:-14px 20px}
+    .studio__art{max-width:460px; margin-inline:auto; width:100%}
+
+    .classes-grid{grid-template-columns:1fr}
+    .testi-grid{columns:2}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .footer-about{max-width:none}
+
+    /* הפסיפס יורד לשתי עמודות; ה-span מחושב מחדש ב-JS על resize */
+    .gallery-grid{grid-template-columns:repeat(2,1fr)}
+
+    .map-wrap iframe{min-height:340px}
+  }
+
+  @media (max-width:600px){
+    body{line-height:1.78}
+    .hero{padding-block:calc(var(--header-h) + 34px) var(--sec-pad)}
+    .hero__actions .btn, .cta-band__actions .btn, .contact__actions .btn{flex:1 1 100%}
+    .hero-badge{padding:10px 13px; gap:9px}
+    .hero-badge__ico{width:32px; height:32px; font-size:17px}
+    .hero-badge b{font-size:.88rem}
+    .hero-badge span{font-size:.72rem}
+    /* היסטים קטנים יותר כדי שהתגיות הצפות לא יחרגו מהמסך */
+    .hero-badge--a{inset-block-end:12px; inset-inline-start:-6px}
+    .hero-badge--b{inset-block-start:10px; inset-inline-end:-6px}
+    .hero__ring{inset:-12px}
+
+    .quote{padding:22px 20px}
+    .quote .ico{display:none}
+
+    .class-card__actions{flex-direction:column; align-items:stretch}
+    .class-card__actions .btn{width:100%}
+    .class-card__actions .link-arrow{justify-content:center}
+
+    /* ברוחב מסך אחד, חלוקה יחסית בין תמונה רוחבית לריבועית משאירה
+       את הריבועית קטנה מדי. במובייל הן נערמות ברוחב מלא, כל אחת
+       ביחס האמיתי שלה. */
+    .jewelry__photos{flex-direction:column; gap:var(--space-3)}
+    .jewelry__photos .photo-box{flex:none; width:100%}
+    .jewelry__photos .photo-box:nth-child(2){margin-block-start:0; width:78%; margin-inline-start:auto}
+
+    .footer-grid{grid-template-columns:1fr; gap:32px}
+    .wa-float{width:52px; height:52px; font-size:25px; inset-block-end:16px; inset-inline-start:16px}
+
+    /* --- המלצות: אקורדיון במובייל, כרטיס אחד פתוח בכל רגע --- */
+    .testi-grid{columns:1}
+    .testi-grid > .testi{margin-bottom:var(--space-3)}
+    .testi{padding:18px 20px}
+    .testi > .stars{display:none}          /* הדירוג עובר לכותרת */
+    .testi__body{flex:initial}
+    .testi__quote{margin-bottom:0}
+
+    .testi__head{
+      order:-1;                            /* הכותרת עולה לראש הכרטיס */
+      padding:0; border-top:0;
+      min-height:56px; cursor:pointer;
+    }
+    .stars--sm{display:flex; gap:2px; margin-top:3px; font-size:14px}
+    .testi__chev{
+      display:block; margin-inline-start:auto; flex:none;
+      font-size:22px; color:var(--sage);
+      transition:transform .45s var(--ease-expo);
+    }
+    .testi--acc.is-open .testi__chev{transform:rotate(180deg)}
+
+    /* הקיפול עצמו. ברירת המחדל (בלי JS) היא פתוח — כך התוכן
+       לעולם לא נעלם אם הסקריפט לא רץ. */
+    .testi--acc .testi__body{
+      display:grid; grid-template-rows:0fr;
+      opacity:0; margin-top:0; overflow:hidden;
+      transition:grid-template-rows .5s var(--ease-expo),
+                 opacity .35s var(--ease-expo),
+                 margin-top .5s var(--ease-expo);
+    }
+    .testi--acc .testi__body > *{min-height:0}
+    .testi--acc.is-open .testi__body{grid-template-rows:1fr; opacity:1; margin-top:16px}
+
+  }
+
+  @media (max-width:380px){
+    .logo__name{font-size:.98rem}
+    .logo__sub{font-size:.56rem}
+  }
+
+  /* ==========================================================================
+     21. העדפת תנועה מופחתת
+     ========================================================================== */
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1 !important; transform:none !important; transition:none !important}
+    .floaty{animation:none !important}
+    /* הפרלקסה מנוטרלת גם ב-JS; זו רשת ביטחון נוספת */
+    [data-parallax]{transform:none !important}
+    *,*::before,*::after{
+      animation-duration:.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;
+    }
+    .btn:hover, .class-card:hover, .testi:hover, .photo-box.is-zoom:hover img{transform:none !important}
+  }
+
+  /* הדפסה */
+  @media print{
+    .site-header,.wa-float,.drawer,.nav-overlay,.map-wrap{display:none}
+    .reveal{opacity:1; transform:none}
+  }
+  </style>
+</head>
+<body>
+
+<!-- ==========================================================================
+     ספריית אייקונים (SVG sprite) — קווי, בהשראת יוגה וטבע
+     ========================================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-lotus" viewBox="0 0 24 24">
+      <path d="M12 3.5c2 2.3 3 4.6 3 6.9s-1 4.5-3 6.6c-2-2.1-3-4.3-3-6.6s1-4.6 3-6.9Z"/>
+      <path d="M12 17c-2.6 0-5.3-1.1-7.6-3.3 1.3-1.5 2.9-2.3 4.7-2.3 1.4 0 2.6.4 3.6 1.3"/>
+      <path d="M12 17c2.6 0 5.3-1.1 7.6-3.3-1.3-1.5-2.9-2.3-4.7-2.3-1.4 0-2.6.4-3.6 1.3"/>
+      <path d="M3.6 16.8C6 19 8.9 20.1 12 20.1s6-1.1 8.4-3.3"/>
+    </symbol>
+    <symbol id="i-meditate" viewBox="0 0 24 24">
+      <circle cx="12" cy="4.9" r="2.2"/>
+      <path d="M12 8.9c-1.7 0-3 1.2-3.3 2.9l-.4 2.4"/>
+      <path d="M12 8.9c1.7 0 3 1.2 3.3 2.9l.4 2.4"/>
+      <path d="M4.8 17.6c1.7-1.7 4.2-2.6 7.2-2.6s5.5.9 7.2 2.6c-1.1 1.3-3.9 2.1-7.2 2.1s-6.1-.8-7.2-2.1Z"/>
+      <path d="m8.3 14.2-2.2 1.7M15.7 14.2l2.2 1.7"/>
+    </symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path d="M20 4c-8.3 0-13.3 3.6-13.3 9.7 0 2 .7 3.8 2 5.1C11.6 21 20 18.2 20 4Z"/>
+      <path d="M17.2 6.9C12 9 8.4 13.1 6.4 20"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2.4v2.1M12 19.5v2.1M2.4 12h2.1M19.5 12h2.1M5.2 5.2l1.5 1.5M17.3 17.3l1.5 1.5M18.8 5.2l-1.5 1.5M6.7 17.3l-1.5 1.5"/>
+    </symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24">
+      <path d="M2.5 19h19l-7-11.6-3.4 5.6-2-3.2L2.5 19Z"/>
+      <circle cx="17.6" cy="5.6" r="2.1"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20.2S5.3 16.2 5.3 11.4a3.7 3.7 0 0 1 6.7-2.2 3.7 3.7 0 0 1 6.7 2.2c0 4.8-6.7 8.8-6.7 8.8Z"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <circle cx="9.2" cy="8.2" r="3.1"/>
+      <path d="M3 19.4c0-3.4 2.8-5.3 6.2-5.3s6.2 1.9 6.2 5.3"/>
+      <path d="M16.2 5.6a3 3 0 0 1 0 5.6"/>
+      <path d="M18.2 14.3c2.2.7 3.4 2.2 3.4 4.6"/>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="3.3"/>
+      <path d="M5 19.8c0-3.7 3.1-5.9 7-5.9s7 2.2 7 5.9"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="m12 3 1.9 5.4L19.3 10l-5.4 1.9L12 17.3l-1.9-5.4L4.7 10l5.4-1.6L12 3Z"/>
+      <path d="M18.6 15.6l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7.7-1.9Z"/>
+    </symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24">
+      <path d="M6.4 4h11.2l3 5.1L12 20.3 2.4 9.1 6.4 4Z"/>
+      <path d="M2.4 9.1h18.2M9.2 4 6.4 9.1 12 20.3l5.6-11.2L14.8 4"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.4"/>
+      <path d="M12 7.3V12l3 1.8"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24">
+      <path d="m12 3 8.4 4.4L12 11.8 3.6 7.4 12 3Z"/>
+      <path d="m3.6 12 8.4 4.4 8.4-4.4M3.6 16.6 12 21l8.4-4.4"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <path d="M6.2 3.5h3l1.5 3.7-1.9 1.2a11.6 11.6 0 0 0 5.3 5.3l1.2-1.9 3.7 1.5v3c0 .9-.7 1.7-1.7 1.7A14.7 14.7 0 0 1 4.5 5.2c0-1 .8-1.7 1.7-1.7Z"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect x="2.8" y="5" width="18.4" height="14" rx="2.6"/>
+      <path d="m3.4 6.6 8.6 5.8 8.6-5.8"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 21s6.6-5.6 6.6-10.4A6.6 6.6 0 0 0 5.4 10.6C5.4 15.4 12 21 12 21Z"/>
+      <circle cx="12" cy="10.4" r="2.5"/>
+    </symbol>
+    <symbol id="i-nav" viewBox="0 0 24 24">
+      <path d="M20.5 3.5 3.5 10.4l7.3 2.8 2.8 7.3 6.9-17Z"/>
+    </symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24">
+      <path d="M3 21.2l1.6-4.6A8.6 8.6 0 1 1 8 20l-5 1.2Z"/>
+      <path d="M8.9 8.4c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .6.4l.7 1.7c.1.2 0 .4-.1.6l-.4.5c-.2.2-.2.3-.1.5.4.7 1.4 1.8 2.4 2.3.3.1.4.1.6-.1l.5-.6c.2-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .6-.4 1.3-1.4 1.5-.9.2-2.4-.2-4-1.5-1.5-1.3-2.3-2.8-2.5-3.7-.2-.9.2-1.6.2-1.6Z"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z"/>
+    </symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24">
+      <path d="M9.6 5.5c-3 1.4-4.8 3.9-4.8 7.3v5.7h6.4v-6.4H8c0-2 .7-3.4 2.4-4.4l-.8-2.2ZM20.4 5.5c-3 1.4-4.8 3.9-4.8 7.3v5.7H22v-6.4h-3.2c0-2 .7-3.4 2.4-4.4l-.8-2.2Z"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M19 12H5M11 6l-6 6 6 6"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="m6 9.5 6 6 6-6"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-award" viewBox="0 0 24 24">
+      <circle cx="12" cy="9" r="5.4"/>
+      <path d="m8.3 13.4-1.4 7 5.1-2.6 5.1 2.6-1.4-7"/>
+    </symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24">
+      <path d="M3 8.5h9.4a2.6 2.6 0 1 0-2.6-2.6"/>
+      <path d="M3 12.8h13.2a2.6 2.6 0 1 1-2.6 2.6"/>
+      <path d="M3 17.6h6.5"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="m3.6 10.2 8.4-6.6 8.4 6.6V19a1.6 1.6 0 0 1-1.6 1.6H5.2A1.6 1.6 0 0 1 3.6 19v-8.8Z"/>
+      <path d="M9.6 20.6v-7.2h4.8v7.2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- פס התקדמות גלילה -->
+<div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar" id="scrollBar"></span></div>
+
+<a class="sr-only" href="#main">דילוג לתוכן הראשי</a>
+
+<!-- ==========================================================================
+     Header
+     ========================================================================== -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="logo" href="#hero" aria-label="Kamisha Boutique Yoga Studio — לדף הבית">
+      <img class="logo__mark" src="images/logo-mark.png" alt="" aria-hidden="true" width="190" height="168" decoding="async">
+      <span class="logo__text">
+        <span class="logo__name">Kamisha</span>
+        <span class="logo__sub">Boutique Yoga Studio</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="mainNav" aria-label="ניווט ראשי">
+      <a href="#hero">בית</a>
+      <a href="#about">אודותיי</a>
+      <a href="#studio">הסטודיו</a>
+      <a href="#gallery">גלריה</a>
+      <a href="#classes">רישום לתרגולים</a>
+      <a href="#retreats">ריטריטים</a>
+      <a href="#contact">צור קשר</a>
+    </nav>
+
+    <a class="btn btn--primary btn--sm header-cta" href="#classes">
+      <svg class="ico" aria-hidden="true"><use href="#i-lotus"></use></svg>
+      רישום לתרגולים
+    </a>
+
+    <button class="burger" id="burger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="drawer">
+      <span class="burger__lines" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<!-- מגירת ניווט למובייל (מחוץ ל-header כדי להישאר fixed ביחס למסך) -->
+<div class="nav-overlay" id="navOverlay" hidden></div>
+<aside class="drawer" id="drawer" aria-label="תפריט ניווט" aria-hidden="true">
+  <div class="drawer__top">
+    <span class="logo">
+      <img class="logo__mark" src="images/logo-mark.png" alt="" aria-hidden="true" width="190" height="168" decoding="async">
+      <span class="logo__text">
+        <span class="logo__name">Kamisha</span>
+        <span class="logo__sub">Yoga Studio</span>
+      </span>
+    </span>
+    <button class="drawer__close" id="drawerClose" aria-label="סגירת תפריט">
+      <svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+  </div>
+
+  <nav aria-label="ניווט מובייל">
+    <a href="#hero">בית</a>
+    <a href="#about">אודותיי</a>
+    <a href="#studio">הסטודיו</a>
+    <a href="#gallery">גלריה</a>
+    <a href="#classes">רישום לתרגולים</a>
+    <a href="#retreats">ריטריטים</a>
+    <a href="#jewelry">תכשיטים</a>
+    <a href="#contact">צור קשר</a>
+  </nav>
+
+  <div class="drawer__foot">
+    <a class="btn btn--primary btn--block" href="#classes">רישום לתרגולים</a>
+    <a class="drawer__contact" href="tel:0505172253">
+      <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
+      <span dir="ltr">050-5172253</span>
+    </a>
+    <span class="drawer__contact">
+      <svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg>
+      הרותם 20, מעלה אדומים
+    </span>
+  </div>
+</aside>
+
+<main id="main">
+
+  <!-- ========================================================================
+       Hero
+       ======================================================================== -->
+  <section class="hero" id="hero">
+    <span class="blob hero__blob-1" aria-hidden="true" data-parallax="0.22"></span>
+    <span class="blob hero__blob-2" aria-hidden="true" data-parallax="-0.14"></span>
+
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow reveal">
+          <svg class="ico" aria-hidden="true"><use href="#i-lotus"></use></svg>
+          לימור · מורה יוגה אשטנגה-ויניאסה
+        </span>
+        <h1 class="reveal">הדרך מתבהרת להולכים בה</h1>
+        <p class="hero__lead reveal">סטודיו יוגה קמישה - מרחב אינטימי ומעורר השראה במעלה אדומים, שבו כל מתרגל.ת מוזמנ.ת לפגוש את עצמו.ה בדיוק כפי שהוא.</p>
+        <div class="hero__actions reveal">
+          <a class="btn btn--primary" href="#classes">
+            <svg class="ico" aria-hidden="true"><use href="#i-lotus"></use></svg>
+            רישום לתרגולים
+          </a>
+          <a class="btn btn--ghost" href="#about">נעים להכיר</a>
+        </div>
+      </div>
+
+      <div class="hero__art reveal">
+        <span class="hero__ring floaty floaty--slow" aria-hidden="true"></span>
+
+        <!-- תמונה: images/hero.jpg -->
+        <div class="photo-box photo-box--organic hero__photo is-zoom">
+          <div class="photo-box__fallback" aria-hidden="true">
+            <svg class="ico"><use href="#i-meditate"></use></svg>
+          </div>
+          <img src="images/hero.jpg" alt="תרגול יוגה בתנוחת לוחם" fetchpriority="high" decoding="async" onerror="this.remove()">
+        </div>
+
+        <div class="hero-badge hero-badge--a floaty">
+          <span class="hero-badge__ico" aria-hidden="true"><svg class="ico"><use href="#i-award"></use></svg></span>
+          <span>
+            <b>20 שנות תרגול</b>
+            <span>אשטנגה · ויניאסה</span>
+          </span>
+        </div>
+
+        <div class="hero-badge hero-badge--b floaty floaty--delay">
+          <span class="hero-badge__ico" aria-hidden="true"><svg class="ico"><use href="#i-pin"></use></svg></span>
+          <span>
+            <b>מעלה אדומים</b>
+            <span>הרותם 20</span>
+          </span>
+        </div>
       </div>
     </div>
-    <script type="module" src="/src/main.tsx"></script>
-    <script>
-      window.addEventListener('load', function () {
-        var el = document.getElementById('initial-loader');
-        if (el) {
-          el.classList.add('hidden');
-          setTimeout(function () { el.remove(); }, 600);
+  </section>
+
+  <!-- ========================================================================
+       אודות
+       ======================================================================== -->
+  <section class="section section--alt" id="about">
+    <div class="container about__grid">
+      <div class="about__art reveal">
+        <span class="about__frame" aria-hidden="true"></span>
+        <!-- תמונה: images/about-limor.jpg -->
+        <div class="photo-box about__photo is-zoom">
+          <div class="photo-box__fallback" aria-hidden="true">
+            <svg class="ico"><use href="#i-lotus"></use></svg>
+          </div>
+          <img src="images/about-limor.jpg" alt="הנחיה אישית בתרגול — התאמת תנוחה בסטודיו קמישה" loading="lazy" decoding="async" onerror="this.remove()">
+        </div>
+      </div>
+
+      <div class="about__text">
+        <div class="sec-head sec-head--start reveal" style="margin-bottom:24px">
+          <span class="eyebrow">
+            <svg class="ico" aria-hidden="true"><use href="#i-leaf"></use></svg>
+            נעים להכיר
+          </span>
+          <div class="rule"></div>
+          <h2>נעים להכיר, שמי לימור</h2>
+        </div>
+
+        <p class="reveal">נעים להכיר, שמי לימור ואני מתרגלת יוגה כבר קרוב לשני עשורים — מורה לאשטנגה ויניאסה, בת 51, שממשיכה לגלות בכל יום מחדש את העומק האינסופי של דרך העולם הזו. הסטודיו שלי נולד מתוך רצון ליצור מרחב אינטימי ומעורר השראה, שבו כל מתרגל.ת מוזמנ.ת לפגוש את עצמו.ה בדיוק כפי שהוא.</p>
+
+        <p class="reveal">היוגה עבורי היא לא רק תרגול פיזי, היא שער פועם, חי ונושם המזמין לעולם עשיר של תנועה, חקירה, נשימה ונוכחות. כל שיעור שאני מעבירה הוא מסע אחר — אישי, משתנה, נוגע — שאין דומה לו. מתוך החיבור הזה, נולדה גם קולקציית תכשיטים שעיצבתי בהשראת עולם היוגה — עולם מושגים שלם שנישא על הגוף ומזכיר לנו, גם ביומיום, את המצפן לאבני הדרך כערכים מובילים ולאורן אני בוחרת לפסוע.</p>
+
+        <blockquote class="quote reveal">
+          <svg class="ico" aria-hidden="true"><use href="#i-quote"></use></svg>
+          <p>"היוגה אינה היעד — היא האמצעי דרכה אנו פוסעים אל עצמנו."</p>
+        </blockquote>
+
+        <div class="badges reveal">
+          <span class="badge">
+            <svg class="ico" aria-hidden="true"><use href="#i-lotus"></use></svg>
+            מורה לאשטנגה, ויניאסה
+          </span>
+          <span class="badge">
+            <svg class="ico" aria-hidden="true"><use href="#i-award"></use></svg>
+            ניסיון של 20 שנים
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       הסטודיו (מקטע כהה)
+       ======================================================================== -->
+  <section class="section studio on-dark" id="studio">
+    <span class="blob studio__blob" aria-hidden="true"></span>
+
+    <div class="container studio__grid">
+      <div class="studio__text">
+        <span class="eyebrow reveal">
+          <svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg>
+          הסטודיו
+        </span>
+        <h2 class="reveal">סטודיו ליוגה קמישה - מרחב אינטימי ומעורר השראה</h2>
+
+        <p class="reveal">הסטודיו שלי נולד מתוך רצון ליצור קהילה במרחב שהוא גם אינטימי וגם מעורר השראה — כזה שמזהה את מי שנכנס אליו, ויודע לראות מעבר. אני מאמינה בהנחיה שמחוברת ללב, באווירה שמעודדת ביטוי וסקרנות ובמפגש שבו כל מתרגל מקבל הזדמנות לפגוש את עצמו ובדיוק את מה שנכון עבורו.</p>
+
+        <p class="reveal">מעבר לשיעורים האישיים והקבוצתיים, אני מפתחת סדנאות קונספט, וריטריטים שמעמיקים את התרגול הפילוסופי הפיזי והמנטלי, לצד תוכנית ליווי תהליכית שאני גאה בה במיוחד — ליווי גופנפש הוליסטי שמבוסס על הקשבה, הבנה עמוקה של האדם שמולי, מתן כלים ושאלת שאלות מדייקות שמובילות אותו למצוא את התשובות.</p>
+
+      </div>
+
+      <div class="studio__art reveal">
+        <!-- תמונה: images/studio.jpg -->
+        <div class="photo-box photo-box--dark studio__photo is-zoom">
+          <div class="photo-box__fallback" aria-hidden="true">
+            <svg class="ico"><use href="#i-home"></use></svg>
+          </div>
+          <img src="images/studio.jpg" alt="חלל הסטודיו של קמישה עם מזרני תרגול ובלוקים" loading="lazy" decoding="async" onerror="this.remove()">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       גלריה
+       ======================================================================== -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">
+          <svg class="ico" aria-hidden="true"><use href="#i-sun"></use></svg>
+          גלריה
+        </span>
+        <div class="rule"></div>
+        <h2>הציצו לתוך עולם היוגה שלנו</h2>
+        <p>רגעים מהסטודיו, מהתרגולים ומהקהילה המיוחדת שלנו</p>
+      </div>
+
+      <!-- תמונות: images/gallery-1.jpg … gallery-8.jpg -->
+      <div class="gallery-grid" data-stagger>
+        <div class="photo-box is-zoom reveal">
+          <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-meditate"></use></svg></div>
+          <img src="images/gallery-1.jpg" alt="קבוצת מתרגלים במנוחה על המזרנים בחלל הסטודיו" loading="lazy" decoding="async" onerror="this.remove()">
+        </div>
+        <div class="photo-box photo-box--warm is-zoom reveal">
+          <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-leaf"></use></svg></div>
+          <img src="images/gallery-2.jpg" alt="תרגול כפיפה קדימה בישיבה בעזרת בלוק" loading="lazy" decoding="async" onerror="this.remove()">
+        </div>
+        <div class="photo-box is-zoom reveal">
+          <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-lotus"></use></svg></div>
+          <img src="images/gallery-3.jpg" alt="תרגול נשימה ונוכחות בסטודיו" loading="lazy" decoding="async" onerror="this.remove()">
+        </div>
+        <div class="photo-box photo-box--dark is-zoom reveal">
+          <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-users"></use></svg></div>
+          <img src="images/gallery-4.jpg" alt="שיעור קבוצתי — מתרגלים בתנוחה עם ידיים מורמות" loading="lazy" decoding="async" onerror="this.remove()">
+        </div>
+        <div class="photo-box is-zoom reveal">
+          <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-sun"></use></svg></div>
+          <img src="images/gallery-5.jpg" alt="תרגול תנוחת צד על המזרן" loading="lazy" decoding="async" onerror="this.remove()">
+        </div>
+        <div class="photo-box photo-box--warm is-zoom reveal">
+          <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-gem"></use></svg></div>
+          <img src="images/gallery-6.jpg" alt="קבוצת מתרגלים במנוחה על המזרנים בסטודיו" loading="lazy" decoding="async" onerror="this.remove()">
+        </div>
+        <div class="photo-box is-zoom reveal">
+          <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-mountain"></use></svg></div>
+          <img src="images/gallery-7.jpg" alt="תרגול בתנוחת ישיבה בסטודיו" loading="lazy" decoding="async" onerror="this.remove()">
+        </div>
+        <div class="photo-box photo-box--dark is-zoom reveal">
+          <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-wind"></use></svg></div>
+          <img src="images/gallery-8.jpg" alt="מבט מלמעלה על קבוצת מתרגלים במנוחה" loading="lazy" decoding="async" onerror="this.remove()">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       השיעורים והפעילויות
+       ======================================================================== -->
+  <section class="section section--alt" id="classes">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">
+          <svg class="ico" aria-hidden="true"><use href="#i-lotus"></use></svg>
+          רישום לתרגולים
+        </span>
+        <div class="rule"></div>
+        <h2>השיעורים והפעילויות שלי</h2>
+        <p>מגוון רחב של התמחויות - תרגולי יוגה קבוצתיים ואישיים, סדנאות, ריטריטים וליווי תהליכי התפתחות גופנפש</p>
+      </div>
+
+      <div class="classes-grid" data-stagger>
+
+        <article class="class-card reveal">
+          <span class="class-card__ico" aria-hidden="true"><svg class="ico"><use href="#i-users"></use></svg></span>
+          <h3>תרגולים קבוצתיים</h3>
+          <p class="class-card__desc">שיעורי אשטנגה וויניאסה יוגה במרחב הסטודיו האינטימי</p>
+          <div class="tags">
+            <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-layers"></use></svg>כל הרמות</span>
+            <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-clock"></use></svg>75 דקות</span>
+          </div>
+          <div class="class-card__actions">
+            <a class="btn btn--soft btn--sm" href="https://wa.me/972505172253?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9E%D7%95%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%AA%D7%A8%D7%92%D7%95%D7%9C%D7%99%D7%9D%20%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%AA%D7%99%D7%99%D7%9D" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-wa"></use></svg>
+              הזמני מקום בתרגול קבוצתי
+            </a>
+            <a class="link-arrow" href="#contact">
+              פרטים נוספים
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="class-card reveal">
+          <span class="class-card__ico" aria-hidden="true"><svg class="ico"><use href="#i-user"></use></svg></span>
+          <h3>תרגולים אישיים</h3>
+          <p class="class-card__desc">תרגול אישי 1:1 מותאם למידותייך עם התאמות אישיות</p>
+          <div class="tags">
+            <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-layers"></use></svg>מותאם אישית</span>
+            <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-clock"></use></svg>60 דקות</span>
+          </div>
+          <div class="class-card__actions">
+            <a class="btn btn--soft btn--sm" href="https://wa.me/972505172253?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9E%D7%95%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%90%D7%99%D7%A9%D7%99" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-wa"></use></svg>
+              תאמי תרגול אישי
+            </a>
+            <a class="link-arrow" href="#contact">
+              פרטים נוספים
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="class-card reveal">
+          <span class="class-card__ico" aria-hidden="true"><svg class="ico"><use href="#i-heart"></use></svg></span>
+          <h3>ליווי גוף נפש</h3>
+          <p class="class-card__desc">תהליך ליווי התפתחות ושינוי ייחודי של חמישה מפגשים</p>
+          <div class="tags">
+            <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg>אישי</span>
+            <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-clock"></use></svg>5 מפגשים</span>
+          </div>
+          <div class="class-card__actions">
+            <a class="btn btn--soft btn--sm" href="https://wa.me/972505172253?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9E%D7%95%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%9C%D7%99%D7%95%D7%95%D7%99%20%D7%92%D7%95%D7%A3%20%D7%A0%D7%A4%D7%A9" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-wa"></use></svg>
+              התחילי תהליך ליווי
+            </a>
+            <a class="link-arrow" href="#contact">
+              פרטים נוספים
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="class-card reveal">
+          <span class="class-card__ico" aria-hidden="true"><svg class="ico"><use href="#i-spark"></use></svg></span>
+          <h3>מפגשי העמקה וסדנאות</h3>
+          <p class="class-card__desc">למי שכבר הבין שיש הרבה מעבר לאסאנות - אסופה מרתקת של ידע ותרגול, סדנאות העמקה בנושאים ספציפיים ומסעות העמקה בטבע</p>
+          <div class="tags">
+            <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-layers"></use></svg>כל הרמות</span>
+            <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-clock"></use></svg>4 מפגשים</span>
+          </div>
+          <div class="class-card__actions">
+            <a class="btn btn--soft btn--sm" href="https://wa.me/972505172253?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9E%D7%95%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%99%D7%A8%D7%A9%D7%9D%20%D7%9C%D7%A2%D7%93%D7%9B%D7%95%D7%A0%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%90%D7%95%D7%AA" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-wa"></use></svg>
+              הירשמי לעדכונים
+            </a>
+            <a class="link-arrow" href="#contact">
+              פרטים נוספים
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       ריטריטים
+       ======================================================================== -->
+  <section class="section" id="retreats">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">
+          <svg class="ico" aria-hidden="true"><use href="#i-mountain"></use></svg>
+          Reborn Retreats
+        </span>
+        <div class="rule"></div>
+        <h2>Reborn Retreats — מסעות העמקה בטבע</h2>
+        <p>המשלבים תרגול יוגה, מדיטציה וחיבור עמוק לעצמנו ולסביבה</p>
+      </div>
+
+      <div class="retreats__grid">
+        <!-- תמונות: images/retreat-1.jpg … retreat-3.jpg -->
+        <div class="retreat-photos reveal" data-stagger>
+          <figure class="retreat-photos__lead">
+            <div class="photo-box is-zoom">
+              <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-mountain"></use></svg></div>
+              <img src="images/retreat-1.jpg" alt="קבוצה גדולה בתרגול יוגה בגן פתוח, בריטריט" loading="lazy" decoding="async" onerror="this.remove()">
+            </div>
+            <figcaption>ריטריט יוגה בטבע</figcaption>
+          </figure>
+
+          <!-- זוג בגובה שווה; הרוחב של כל אחת נגזר מהיחס האמיתי שלה -->
+          <div class="retreat-photos__pair">
+            <figure>
+              <div class="photo-box photo-box--dark is-zoom">
+                <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-meditate"></use></svg></div>
+                <img src="images/retreat-2.jpg" alt="קבוצת משתתפים במדיטציה משותפת" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              <figcaption>מדיטציה בקבוצה</figcaption>
+            </figure>
+            <figure>
+              <div class="photo-box photo-box--warm is-zoom">
+                <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-sun"></use></svg></div>
+                <img src="images/retreat-3.jpg" alt="תרגול עמידת ראש על שפת הים" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              <figcaption>תרגול יוגה בחוץ</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="retreats__text">
+          <p class="reveal">הריטריטים שאני יוצרת ומפיקה הם מסעות עומק מרתקים אל עולמות הגוף, הנפש והמיינד. הם משלבים תרגולי יוגה מגוונים, סדנאות קונספט, פילוסופיה, פרניאמה, צלילים מרפאים ומגוון סדנאות חיצוניות. הכל מתחיל במרחבים שנבחרים בקפידה, עטופים בטבע, באסתטיקה מוקפדת, באוכל איכותי ומשובח. חוויה שלמה עוטפת, מחברת ומזינה שממשיכה להדהד ולהשפיע עוד זמן רב לאחר שהסתיימה.</p>
+
+          <div class="tags reveal">
+            <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-leaf"></use></svg>במרחבים טבעיים</span>
+            <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg>קבוצות אינטימיות</span>
+            <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-lotus"></use></svg>חוויה הוליסטית</span>
+            <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-sun"></use></svg>מספר פעמים בשנה</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       קולקציית התכשיטים
+       ======================================================================== -->
+  <section class="section jewelry" id="jewelry">
+    <span class="blob jewelry__blob" aria-hidden="true"></span>
+
+    <div class="container jewelry__grid">
+      <div class="jewelry__text">
+        <span class="eyebrow reveal">
+          <svg class="ico" aria-hidden="true"><use href="#i-gem"></use></svg>
+          Kamisha Jewelry
+        </span>
+        <h2 class="reveal">Kamisha Jewelry Collection — תכשיטים בעיצוב ובהשראת עולם היוגה</h2>
+        <p class="jewelry__sub reveal">Spiritual Jewelry Collection — עיצוב בכוונה</p>
+
+        <p class="reveal">כל תכשיט בקולקציה שלנו הוא יצירה שחשבנו על כל פרט בה. אנחנו משלבים אסתטיקה עדינה עם משמעות רוחנית, ויוצרים תכשיטים שהם יפים ובעלי חשיבות.</p>
+        <p class="reveal">אתם מוזמנים להתבונן בקולקציה המלאה שלנו, או לבקר בחנות שלנו לחוויה אישית.</p>
+
+        <p class="reveal" style="margin-top:30px">
+          <a class="btn btn--primary" href="https://www.kamishajewelry.com" target="_blank" rel="noopener">
+            <svg class="ico" aria-hidden="true"><use href="#i-gem"></use></svg>
+            לחנות התכשיטים
+          </a>
+        </p>
+      </div>
+
+      <!-- תמונות: images/jewelry-1.jpg, images/jewelry-2.jpg -->
+      <div class="jewelry__photos reveal" data-stagger>
+        <div class="photo-box photo-box--warm is-zoom">
+          <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-gem"></use></svg></div>
+          <img src="images/jewelry-1.jpg" alt="טבעות זהב מקולקציית קמישה עם החריטות SANTOSHA, SATYA ו-KARMA" loading="lazy" decoding="async" onerror="this.remove()">
+        </div>
+        <div class="photo-box is-zoom">
+          <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-lotus"></use></svg></div>
+          <img src="images/jewelry-2.jpg" alt="צמידי כסף מקולקציית קמישה עם החריטות SANTOSHA ו-TAPAS" loading="lazy" decoding="async" onerror="this.remove()">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       מתרגלים מספרים
+       ======================================================================== -->
+  <section class="section section--mist" id="testimonials">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">
+          <svg class="ico" aria-hidden="true"><use href="#i-heart"></use></svg>
+          המלצות
+        </span>
+        <div class="rule"></div>
+        <h2>מתרגלים מספרים</h2>
+        <p>עדויות ממתרגלים שחוו את הכוח המרפא של היוגה במרחב שלנו</p>
+      </div>
+
+      <div class="testi-grid" data-stagger>
+
+        <article class="testi reveal">
+          <!-- דירוג לתצוגת דסקטופ (מוסתר במובייל, שם הדירוג יושב בכותרת) -->
+          <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">
+            <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
+          </div>
+
+          <div class="testi__body" id="testi-1-body">
+            <p class="testi__quote">מקצועיות ברמה אחרת!!!!! אושר עילאי כשנכנסים לסטודיו אווירה רגועה הנאה שחרור ...סוג הספורט היחיד שאני מוכנה לתרגל רק בגלל סטודיו קמישה והמורה המדהימה שאין כמותה ולא תהיה !!!</p>
+          </div>
+
+          <!-- במובייל זו כותרת האקורדיון; בדסקטופ זו שורת השם בתחתית הכרטיס -->
+          <button class="testi__head" type="button">
+            <span class="testi__avatar" aria-hidden="true">ג</span>
+            <span class="testi__id">
+              <b>גודי א.</b>
+              <span class="stars stars--sm" aria-hidden="true"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg></span>
+            </span>
+            <svg class="ico testi__chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </button>
+        </article>
+
+        <article class="testi reveal">
+          <!-- דירוג לתצוגת דסקטופ (מוסתר במובייל, שם הדירוג יושב בכותרת) -->
+          <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">
+            <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
+          </div>
+
+          <div class="testi__body" id="testi-2-body">
+            <p class="testi__quote">לימורי אישה מאוד מיוחדת, העברת היוגה בדרך טובה ונעימה, מקצועית, לצאת מהיוגה של לימור זה להתחדש במלוא האנרגיה הדרושה. פשוט כיף להגיע, לחוות ולהתמלא מחדש! תודה את אישה מהממת! ואין על שיעורי היוגה שלך 🧘🏻‍♀️</p>
+          </div>
+
+          <!-- במובייל זו כותרת האקורדיון; בדסקטופ זו שורת השם בתחתית הכרטיס -->
+          <button class="testi__head" type="button">
+            <span class="testi__avatar" aria-hidden="true">ג</span>
+            <span class="testi__id">
+              <b>גליה ע.</b>
+              <span class="stars stars--sm" aria-hidden="true"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg></span>
+            </span>
+            <svg class="ico testi__chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </button>
+        </article>
+
+        <article class="testi reveal">
+          <!-- דירוג לתצוגת דסקטופ (מוסתר במובייל, שם הדירוג יושב בכותרת) -->
+          <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">
+            <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
+          </div>
+
+          <div class="testi__body" id="testi-3-body">
+            <p class="testi__quote">מדריכה מדהימה. אימון מקצועי לגוף ולנפש</p>
+          </div>
+
+          <!-- במובייל זו כותרת האקורדיון; בדסקטופ זו שורת השם בתחתית הכרטיס -->
+          <button class="testi__head" type="button">
+            <span class="testi__avatar" aria-hidden="true">מ</span>
+            <span class="testi__id">
+              <b>מוריה פ.</b>
+              <span class="stars stars--sm" aria-hidden="true"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg></span>
+            </span>
+            <svg class="ico testi__chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </button>
+        </article>
+
+        <article class="testi reveal">
+          <!-- דירוג לתצוגת דסקטופ (מוסתר במובייל, שם הדירוג יושב בכותרת) -->
+          <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">
+            <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
+          </div>
+
+          <div class="testi__body" id="testi-4-body">
+            <p class="testi__quote">וואו, סטודיו שמשלב תרגול יוגה לצד תחושת רגיעה וסיפוק אינסופי! לימור המהממת דואגת לכל פרט ופרט ולא מחסירה מהמתרגלות כלום! מחכה כל פעם מחדש לקראת התרגול. מומלץ בחום!!!!</p>
+          </div>
+
+          <!-- במובייל זו כותרת האקורדיון; בדסקטופ זו שורת השם בתחתית הכרטיס -->
+          <button class="testi__head" type="button">
+            <span class="testi__avatar" aria-hidden="true">ש</span>
+            <span class="testi__id">
+              <b>שירן א.</b>
+              <span class="stars stars--sm" aria-hidden="true"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg></span>
+            </span>
+            <svg class="ico testi__chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </button>
+        </article>
+
+        <article class="testi reveal">
+          <!-- דירוג לתצוגת דסקטופ (מוסתר במובייל, שם הדירוג יושב בכותרת) -->
+          <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">
+            <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
+          </div>
+
+          <div class="testi__body" id="testi-5-body">
+            <p class="testi__quote">לימוד מהממת, נותנת יחס אישי. החוויה בכל שיעור עוצמתית.</p>
+          </div>
+
+          <!-- במובייל זו כותרת האקורדיון; בדסקטופ זו שורת השם בתחתית הכרטיס -->
+          <button class="testi__head" type="button">
+            <span class="testi__avatar" aria-hidden="true">מ</span>
+            <span class="testi__id">
+              <b>מירב ח.</b>
+              <span class="stars stars--sm" aria-hidden="true"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg></span>
+            </span>
+            <svg class="ico testi__chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </button>
+        </article>
+
+        <article class="testi reveal">
+          <!-- דירוג לתצוגת דסקטופ (מוסתר במובייל, שם הדירוג יושב בכותרת) -->
+          <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">
+            <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
+          </div>
+
+          <div class="testi__body" id="testi-6-body">
+            <p class="testi__quote">לימורי מיוחדת! הכי מקצועית בתחום! סטודיו מושלם, אווירה מדהימה! הכי מומלצת!</p>
+          </div>
+
+          <!-- במובייל זו כותרת האקורדיון; בדסקטופ זו שורת השם בתחתית הכרטיס -->
+          <button class="testi__head" type="button">
+            <span class="testi__avatar" aria-hidden="true">ר</span>
+            <span class="testi__id">
+              <b>רינת ע.</b>
+              <span class="stars stars--sm" aria-hidden="true"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg></span>
+            </span>
+            <svg class="ico testi__chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </button>
+        </article>
+
+        <article class="testi reveal">
+          <!-- דירוג לתצוגת דסקטופ (מוסתר במובייל, שם הדירוג יושב בכותרת) -->
+          <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">
+            <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
+          </div>
+
+          <div class="testi__body" id="testi-7-body">
+            <p class="testi__quote">מרחב של טוב💙</p>
+          </div>
+
+          <!-- במובייל זו כותרת האקורדיון; בדסקטופ זו שורת השם בתחתית הכרטיס -->
+          <button class="testi__head" type="button">
+            <span class="testi__avatar" aria-hidden="true">ה</span>
+            <span class="testi__id">
+              <b>הדס ש.</b>
+              <span class="stars stars--sm" aria-hidden="true"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg></span>
+            </span>
+            <svg class="ico testi__chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </button>
+        </article>
+
+        <article class="testi reveal">
+          <!-- דירוג לתצוגת דסקטופ (מוסתר במובייל, שם הדירוג יושב בכותרת) -->
+          <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">
+            <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
+          </div>
+
+          <div class="testi__body" id="testi-8-body">
+            <p class="testi__quote">מעולה! עושה פלאים</p>
+          </div>
+
+          <!-- במובייל זו כותרת האקורדיון; בדסקטופ זו שורת השם בתחתית הכרטיס -->
+          <button class="testi__head" type="button">
+            <span class="testi__avatar" aria-hidden="true">נ</span>
+            <span class="testi__id">
+              <b>נעם פ.</b>
+              <span class="stars stars--sm" aria-hidden="true"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg></span>
+            </span>
+            <svg class="ico testi__chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       באנר CTA
+       ======================================================================== -->
+  <section class="section cta-band">
+    <span class="blob cta-band__blob-1" aria-hidden="true"></span>
+    <span class="blob cta-band__blob-2" aria-hidden="true"></span>
+
+    <div class="container cta-band__inner">
+      <h2 class="reveal">מוכנים להתחיל?</h2>
+      <p class="reveal">הצטרפו אלינו למסע של גילוי עצמי, שלווה ואיזון פנימי</p>
+      <div class="cta-band__actions reveal">
+        <a class="btn btn--cream" href="#contact">
+          <svg class="ico" aria-hidden="true"><use href="#i-lotus"></use></svg>
+          בואו נתחיל
+        </a>
+        <a class="btn btn--outline-light" href="#classes">לצפייה בתרגולים</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       יצירת קשר
+       ======================================================================== -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">
+          <svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>
+          צור קשר
+        </span>
+        <div class="rule"></div>
+        <h2>יצירת קשר - סטודיו יוגה קמישה</h2>
+        <p>נשמח לשמוע מכם! צרו קשר לקביעת שיעור פרטי, הצטרפות לקבוצה או כל שאלה אחרת — בואו נתחבר</p>
+      </div>
+
+      <div class="contact__grid">
+        <div>
+          <div class="contact-list" data-stagger>
+            <a class="contact-item reveal" href="tel:0505172253">
+              <span class="contact-item__ico" aria-hidden="true"><svg class="ico"><use href="#i-phone"></use></svg></span>
+              <span class="contact-item__body">
+                <span>טלפון</span>
+                <b>050-5172253</b>
+              </span>
+            </a>
+
+            <a class="contact-item reveal" href="mailto:marketing@kamishajewelry.com">
+              <span class="contact-item__ico" aria-hidden="true"><svg class="ico"><use href="#i-mail"></use></svg></span>
+              <span class="contact-item__body">
+                <span>אימייל</span>
+                <b>marketing@kamishajewelry.com</b>
+              </span>
+            </a>
+
+            <div class="contact-item reveal">
+              <span class="contact-item__ico" aria-hidden="true"><svg class="ico"><use href="#i-pin"></use></svg></span>
+              <span class="contact-item__body">
+                <span>הסטודיו</span>
+                <b class="rtl">הרותם 20, מעלה אדומים</b>
+              </span>
+            </div>
+          </div>
+
+          <div class="contact__actions reveal">
+            <a class="btn btn--wa" href="https://wa.me/972505172253" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-wa"></use></svg>
+              שלחו הודעה
+            </a>
+            <a class="btn btn--ghost" href="https://www.waze.com/ul?q=%D7%94%D7%A8%D7%95%D7%AA%D7%9D%2020%20%D7%9E%D7%A2%D7%9C%D7%94%20%D7%90%D7%93%D7%95%D7%9E%D7%99%D7%9D&navigate=yes" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-nav"></use></svg>
+              הוראות הגעה ב-Waze
+            </a>
+          </div>
+        </div>
+
+        <div class="map-wrap reveal">
+          <iframe
+            title="מפת המיקום של סטודיו יוגה קמישה — הרותם 20, מעלה אדומים"
+            src="https://www.google.com/maps?q=%D7%94%D7%A8%D7%95%D7%AA%D7%9D%2020%2C%20%D7%9E%D7%A2%D7%9C%D7%94%20%D7%90%D7%93%D7%95%D7%9E%D7%99%D7%9D&hl=iw&z=16&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==========================================================================
+     פוטר
+     ========================================================================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div>
+        <img class="footer-lockup" src="images/logo-lockup-light.png"
+             alt="Kamisha Boutique Yoga Studio — Body · Mind · Soul"
+             width="244" height="360" loading="lazy" decoding="async">
+        <p class="footer-about">מרחב אינטימי ומעורר השראה במעלה אדומים, שבו כל מתרגל.ת מוזמנ.ת לפגוש את עצמו.ה בדיוק כפי שהוא.</p>
+      </div>
+
+      <nav aria-label="קישורים מהירים">
+        <h4>קישורים מהירים</h4>
+        <div class="footer-links">
+          <a href="#hero">בית</a>
+          <a href="#about">אודותיי</a>
+          <a href="#studio">הסטודיו</a>
+          <a href="#gallery">גלריה</a>
+          <a href="#classes">רישום לתרגולים</a>
+          <a href="#retreats">ריטריטים</a>
+          <a href="#contact">צור קשר</a>
+        </div>
+      </nav>
+
+      <div>
+        <h4>יצירת קשר</h4>
+        <div class="footer-contact">
+          <a href="tel:0505172253">
+            <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
+            <span>טלפון <span class="ltr">050-5172253</span></span>
+          </a>
+          <a href="mailto:marketing@kamishajewelry.com">
+            <svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>
+            <span>אימייל <span class="ltr">marketing@kamishajewelry.com</span></span>
+          </a>
+          <p>
+            <svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg>
+            <span>הסטודיו: הרותם 20, מעלה אדומים</span>
+          </p>
+          <a href="https://www.waze.com/ul?q=%D7%94%D7%A8%D7%95%D7%AA%D7%9D%2020%20%D7%9E%D7%A2%D7%9C%D7%94%20%D7%90%D7%93%D7%95%D7%9E%D7%99%D7%9D&navigate=yes" target="_blank" rel="noopener">
+            <svg class="ico" aria-hidden="true"><use href="#i-nav"></use></svg>
+            <span>הוראות הגעה ב-Waze</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">© 2026 Kamisha Boutique Yoga Studio · כל הזכויות שמורות.</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/972505172253" target="_blank" rel="noopener" aria-label="שליחת הודעת וואטסאפ לסטודיו">
+  <svg class="ico" aria-hidden="true"><use href="#i-wa"></use></svg>
+</a>
+
+<!-- נתונים מובנים לגוגל (SEO מקומי) -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":["HealthAndBeautyBusiness","SportsActivityLocation"],
+  "name":"Kamisha Boutique Yoga Studio",
+  "alternateName":"סטודיו יוגה קמישה",
+  "description":"סטודיו יוגה בוטיק במעלה אדומים בהנחיית לימור — תרגולי אשטנגה ויניאסה קבוצתיים ואישיים, סדנאות, ריטריטים וליווי גופנפש.",
+  "telephone":"+972-50-517-2253",
+  "email":"marketing@kamishajewelry.com",
+  "address":{
+    "@type":"PostalAddress",
+    "streetAddress":"הרותם 20",
+    "addressLocality":"מעלה אדומים",
+    "addressCountry":"IL"
+  },
+  "founder":{"@type":"Person","name":"לימור בן דוד"},
+  "areaServed":"מעלה אדומים והסביבה"
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ----------------------------------------------------------------------
+     1. Header — מעבר למצב "גלול"
+     ---------------------------------------------------------------------- */
+  var header = document.getElementById('siteHeader');
+  var scrollBar = document.getElementById('scrollBar');
+  // פרלקסה רק על עיטורי רקע — אלמנטים שאין להם אנימציית כניסה משלהם,
+  // כדי ששני ה-transform לא יתנגשו זה בזה.
+  var parallaxEls = reduceMotion ? [] : Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+  var ticking = false;
+
+  function onFrame() {
+    ticking = false;
+    var y = window.scrollY || window.pageYOffset || 0;
+
+    header.classList.toggle('is-scrolled', y > 24);
+
+    // פס ההתקדמות
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+    scrollBar.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+
+    // סחיפה עדינה של עיטורי ההירו, רק כל עוד ההירו קרוב למסך
+    if (parallaxEls.length && y < window.innerHeight * 1.6) {
+      for (var i = 0; i < parallaxEls.length; i++) {
+        var el = parallaxEls[i];
+        var speed = parseFloat(el.getAttribute('data-parallax')) || 0;
+        el.style.transform = 'translate3d(0,' + (y * speed).toFixed(2) + 'px,0)';
+      }
+    }
+  }
+
+  function requestFrame() {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onFrame); }
+  }
+
+  window.addEventListener('scroll', requestFrame, { passive: true });
+  window.addEventListener('resize', requestFrame, { passive: true });
+  onFrame();
+
+  /* ----------------------------------------------------------------------
+     2. מגירת ניווט למובייל
+     ---------------------------------------------------------------------- */
+  var burger = document.getElementById('burger');
+  var drawer = document.getElementById('drawer');
+  var overlay = document.getElementById('navOverlay');
+  var drawerClose = document.getElementById('drawerClose');
+
+  function openDrawer() {
+    overlay.hidden = false;
+    // frame אחד לפני הוספת המחלקה כדי שהמעבר יורגש
+    requestAnimationFrame(function () {
+      drawer.classList.add('is-open');
+      overlay.classList.add('is-open');
+    });
+    burger.classList.add('is-open');
+    burger.setAttribute('aria-expanded', 'true');
+    burger.setAttribute('aria-label', 'סגירת תפריט');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('nav-open');
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove('is-open');
+    overlay.classList.remove('is-open');
+    burger.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'פתיחת תפריט');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('nav-open');
+    window.setTimeout(function () {
+      if (!drawer.classList.contains('is-open')) overlay.hidden = true;
+    }, 420);
+  }
+
+  burger.addEventListener('click', function () {
+    drawer.classList.contains('is-open') ? closeDrawer() : openDrawer();
+  });
+  drawerClose.addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+
+  // סגירה בלחיצה על קישור בתפריט
+  drawer.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', closeDrawer);
+  });
+
+  // סגירה במקש Escape
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+      closeDrawer();
+      burger.focus();
+    }
+  });
+
+  // סגירה אוטומטית במעבר לרוחב דסקטופ
+  window.matchMedia('(min-width: 941px)').addEventListener('change', function (e) {
+    if (e.matches && drawer.classList.contains('is-open')) closeDrawer();
+  });
+
+  /* ----------------------------------------------------------------------
+     3. אנימציות כניסה (IntersectionObserver) + השהיה מדורגת
+     ---------------------------------------------------------------------- */
+  var revealables = document.querySelectorAll('.reveal');
+
+  function revealAll() {
+    revealables.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealAll();
+  } else {
+    // השהיה מדורגת לפריטים בתוך רשתות (כרטיסים, גלריה, המלצות)
+    document.querySelectorAll('[data-stagger]').forEach(function (group) {
+      var i = 0;
+      Array.prototype.forEach.call(group.children, function (child) {
+        var target = child.classList.contains('reveal') ? child : child.querySelector('.reveal');
+        if (target) {
+          target.style.transitionDelay = (i * 90) + 'ms';
+          i++;
         }
       });
-    </script>
-  </body>
+    });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    revealables.forEach(function (el) { io.observe(el); });
+
+    // רשת ביטחון: גם אם ה-Observer לא ירוץ מסיבה כלשהי,
+    // התוכן לעולם לא יישאר מוסתר.
+    window.setTimeout(revealAll, 2500);
+  }
+
+  /* ----------------------------------------------------------------------
+     4. כיוון תמונות (orientation) + פסיפס הגלריה
+
+     לכל .photo-box נמדד היחס האמיתי של הקובץ ברגע שהוא נטען, והוא נכתב
+     אל --nat-ratio (וגם אל ה-<figure> העוטף, כדי שיוכל לשמש כ-flex-grow).
+     בנוסף מתווספת המחלקה is-landscape / is-square / is-portrait.
+
+     הערכים האלה הם מה שמניע את ה-CSS: aspect-ratio לפי clamp() בכל
+     מקטע, משבצת ברוחב כפול לתמונה רוחבית בגלריה, וחלוקת רוחב יחסית
+     בזוגות של הריטריט והתכשיטים.
+     ---------------------------------------------------------------------- */
+  var LANDSCAPE = 1.2;   // מעל זה — רוחבית
+  var PORTRAIT  = 0.85;  // מתחת לזה — לאורך
+
+  var gallery = document.querySelector('.gallery-grid');
+  var galleryGap = 0, galleryRow = 6;
+
+  function applyRatio(box, w, h) {
+    if (!w || !h) return false;
+    var r = w / h;
+    box.style.setProperty('--nat-ratio', r.toFixed(4));
+    // ה-<figure> העוטף משתמש ביחס כ-flex-grow, ומשתנים מותאמים
+    // עוברים בירושה כלפי מטה בלבד — לכן כותבים גם עליו.
+    var fig = box.parentElement;
+    if (fig && fig.tagName === 'FIGURE') fig.style.setProperty('--nat-ratio', r.toFixed(4));
+
+    box.classList.remove('is-landscape', 'is-square', 'is-portrait');
+    box.classList.add(r >= LANDSCAPE ? 'is-landscape' : (r <= PORTRAIT ? 'is-portrait' : 'is-square'));
+    box.dataset.ratio = r.toFixed(4);
+    return true;
+  }
+
+  // חישוב span של שורות לכל אריח בגלריה — masonry אמיתי על גבי grid
+  function layoutGallery() {
+    if (!gallery) return;
+    var boxes = Array.prototype.slice.call(gallery.querySelectorAll('.photo-box'));
+    if (!boxes.length) return;
+
+    // מדידה חד־פעמית של הרווח ויחידת השורה מתוך ה-CSS בפועל
+    var cs = window.getComputedStyle(gallery);
+    galleryGap = parseFloat(cs.rowGap) || 14;
+    galleryRow = parseFloat(cs.gridAutoRows) || 6;
+
+    // מנקים span קודם כדי שהמדידה תהיה של הגובה הטבעי
+    boxes.forEach(function (b) { b.style.gridRowEnd = ''; });
+
+    boxes.forEach(function (b) {
+      var h = b.getBoundingClientRect().height;
+      if (!h) return;
+      var span = Math.max(1, Math.round((h + galleryGap) / (galleryRow + galleryGap)));
+      b.style.gridRowEnd = 'span ' + span;
+    });
+    gallery.classList.add('is-masonry');
+  }
+
+  // ה-span תלוי בגובה שנגזר מ-aspect-ratio, ולכן חייב לרוץ אחרי
+  // שהדפדפן כבר פרס את השורה. שני rAF מבטיחים פריסה מעודכנת.
+  var layoutQueued = false;
+  function queueLayout() {
+    if (layoutQueued) return;
+    layoutQueued = true;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { layoutQueued = false; layoutGallery(); });
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.photo-box'), function (box) {
+    var img = box.querySelector('img');
+    if (!img) return;
+
+    function measure() {
+      if (applyRatio(box, img.naturalWidth, img.naturalHeight)) queueLayout();
+    }
+
+    if (img.complete && img.naturalWidth) {
+      measure();
+    } else {
+      img.addEventListener('load', measure, { once: true });
+      // אם הקובץ חסר, ה-onerror שב-HTML מסיר את ה-<img> וחושף את
+      // שכבת הגיבוי. הקופסה נשארת עם --nat-ratio ברירת המחדל.
+      img.addEventListener('error', function () { queueLayout(); }, { once: true });
+    }
+  });
+
+  queueLayout();
+  window.addEventListener('load', queueLayout);
+
+  var galleryResize;
+  window.addEventListener('resize', function () {
+    window.clearTimeout(galleryResize);
+    galleryResize = window.setTimeout(layoutGallery, 150);
+  }, { passive: true });
+
+  /* ----------------------------------------------------------------------
+     5. המלצות — אקורדיון במובייל בלבד (כרטיס אחד פתוח בכל רגע)
+     ---------------------------------------------------------------------- */
+  var testiCards = Array.prototype.slice.call(document.querySelectorAll('.testi'));
+  var accMQ = window.matchMedia('(max-width: 600px)');
+
+  function closeAllTesti() {
+    testiCards.forEach(function (c) {
+      c.classList.remove('is-open');
+      var h = c.querySelector('.testi__head');
+      if (h && c.classList.contains('testi--acc')) h.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function syncAccordion(isMobile) {
+    testiCards.forEach(function (card, i) {
+      var head = card.querySelector('.testi__head');
+      var body = card.querySelector('.testi__body');
+      if (!head || !body) return;
+
+      if (isMobile) {
+        card.classList.add('testi--acc');
+        card.classList.remove('is-open');
+        head.disabled = false;
+        head.setAttribute('aria-controls', body.id || (body.id = 'testi-body-' + i));
+        head.setAttribute('aria-expanded', 'false');
+      } else {
+        // בדסקטופ הכל גלוי, והכותרת אינה אינטראקטיבית כלל
+        card.classList.remove('testi--acc', 'is-open');
+        head.disabled = true;
+        head.removeAttribute('aria-controls');
+        head.removeAttribute('aria-expanded');
+      }
+    });
+  }
+
+  testiCards.forEach(function (card) {
+    var head = card.querySelector('.testi__head');
+    if (!head) return;
+    head.addEventListener('click', function () {
+      if (!card.classList.contains('testi--acc')) return;   // דסקטופ — אין פעולה
+      var wasOpen = card.classList.contains('is-open');
+      closeAllTesti();
+      if (!wasOpen) {
+        card.classList.add('is-open');
+        head.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  syncAccordion(accMQ.matches);
+  accMQ.addEventListener('change', function (e) { syncAccordion(e.matches); });
+
+  /* ----------------------------------------------------------------------
+     6. הדגשת הקישור הפעיל בניווט
+     ---------------------------------------------------------------------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#mainNav a[href^="#"]'));
+  var sections = navLinks
+    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && sections.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (a) {
+          a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id);
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+})();
+</script>
+
+</body>
 </html>

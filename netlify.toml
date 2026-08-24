@@ -1,12 +1,17 @@
+# אתר סטטי בקובץ אחד — אין שלב build.
+# הפקודה מוגדרת במפורש כדי לדרוס הגדרת build ישנה בממשק של Netlify
+# (בעבר היה כאן "npm run build" עבור אפליקציית Vite שהוסרה).
 [build]
-  command = "npm run build"
-  publish = "dist"
+  publish = "."
+  command = "echo 'static site — nothing to build'"
 
-[build.environment]
-  VITE_SUPABASE_URL = "https://eyotdvabnyowlmdqctsg.supabase.co"
-  VITE_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV5b3RkdmFibnlvd2xtZHFjdHNnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTMxNDY1NzUsImV4cCI6MjA2ODcyMjU3NX0.qK1svcHvwn8UdPcnj2cjA4DG1RNxC9I_43oypwOFdQo"
+# כותרות מטמון
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, must-revalidate"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
