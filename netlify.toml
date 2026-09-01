@@ -11,6 +11,18 @@
   [headers.values]
     Cache-Control = "public, max-age=86400, must-revalidate"
 
+# אייקוני הלשונית — מטמון קצר עם must-revalidate, כדי שהחלפת אייקון
+# בעתיד תגיע למשתמשים מהר ולא תיתקע בשכבת ה-CDN.
+[[headers]]
+  for = "/icons/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/favicon.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
 [[headers]]
   for = "/index.html"
   [headers.values]
