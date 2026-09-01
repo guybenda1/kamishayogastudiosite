@@ -7,7 +7,7 @@
 ```
 index.html      כל האתר — HTML + CSS + JS בקובץ אחד. אין שלב build.
 images/         תמונות הסטודיו (JPEG, ~2.6MB) + נכסי הלוגו
-favicon.*       favicon בכל הגדלים (.ico, .svg, 16px, 32px)
+favicon.*       אייקוני לשונית מסמל המותג (.ico רב-גדלים + PNG 16/32/48)
 apple-touch-icon.png   180×180 למסך הבית ב-iOS
 netlify.toml    הגדרות פרסום (publish = ".", ללא build)
 ```
