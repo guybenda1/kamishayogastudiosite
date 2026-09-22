@@ -17,9 +17,15 @@
   לא נמצא (onerror="this.remove()"), וחושפת מתחתיה שכבת גיבוי מעוצבת
   (גרדיאנט + אייקון קווי). כך האתר לעולם לא נשבר גם אם קובץ חסר.
 
-  כדי להחליף תמונה — פשוט דרסו את הקובץ באותו שם. אין צורך לגעת בקוד.
-  חשוב: אחרי החלפת תמונה, עדכנו גם את מלל ה-alt שלה בקוד כך שיתאר
-  את מה שרואים בפועל (חשוב לנגישות ולקידום אורגני).
+  כדי להחליף תמונה — דרסו את קובץ ה-JPG באותו שם, ואז הריצו
+  `npm run images` כדי לבנות מחדש את תאומי ה-WebP. שני דברים נוספים
+  שכדאי לעדכן ידנית אחרי החלפה:
+
+      1. מלל ה-alt, כך שיתאר את מה שרואים בפועל (נגישות וקידום אורגני).
+      2. ה-width/height על התגית ו---nat-ratio על ה-.photo-box העוטף,
+         אם יחס הצדדים של הקובץ החדש שונה. גם בלי זה האתר תקין —
+         ה-JS מודד את היחס האמיתי בזמן הטעינה ומתקן — אבל הערך
+         הכתוב הוא מה שמונע קפיצת פריסה (CLS) עד שהקובץ מגיע.
 
       images/hero.jpg           — תרגול בתנוחת לוחם (תמונת ההירו)
       images/about-limor.jpg    — הנחיה אישית / התאמת תנוחה
@@ -38,8 +44,14 @@
       images/jewelry-1.jpg      — תכשיטים: טבעות זהב
       images/jewelry-2.jpg      — תכשיטים: צמידי כסף
 
-  התמונות דחוסות ל-JPEG ברוחב 1000-1400px. כל התמונות מלבד ההירו
-  נטענות בעצלתיים (loading="lazy"). משקל כולל: ~2.6MB.
+  לכל תמונה יש שתי גרסאות: JPEG ברוחב 1000-1400px, ולצידו WebP
+  באותו שם (q=82). כל <img> עטוף ב-<picture> עם <source> ל-WebP,
+  כך שדפדפן מודרני מוריד את הקל ומי שאינו תומך נופל אל ה-JPEG.
+  המשקל הכולל ירד מ-~2.6MB ל-~1.2MB.
+
+  כל התמונות מלבד ההירו נטענות בעצלתיים (loading="lazy"). ההירו
+  נטענת מיד, עם fetchpriority="high" ו-preload בראש הקובץ — היא
+  ה-LCP של העמוד.
 
   חשוב: הקופסאות מתאימות את עצמן לצורת הקובץ ואינן חותכות אותו
   ליחס קבוע. ה-JS מודד את naturalWidth/naturalHeight של כל תמונה
@@ -79,6 +91,9 @@
   <meta name="description" content="סטודיו יוגה קמישה במעלה אדומים — מרחב אינטימי ומעורר השראה בהנחיית לימור, מורה לאשטנגה ויניאסה עם ניסיון של 20 שנה. תרגולים קבוצתיים ואישיים, סדנאות, ריטריטים וליווי גופנפש.">
   <meta name="theme-color" content="#3E4A35">
   <meta name="author" content="Kamisha Boutique Yoga Studio">
+  <meta name="keywords" content="סטודיו יוגה, יוגה מעלה אדומים, אשטנגה, ויניאסה, שיעור יוגה פרטי, ריטריט יוגה, Kamisha Yoga">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://kamishayoga.co.il/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -86,7 +101,24 @@
   <meta property="og:site_name" content="Kamisha Boutique Yoga Studio">
   <meta property="og:title" content="סטודיו יוגה קמישה | מעלה אדומים">
   <meta property="og:description" content="מרחב אינטימי ומעורר השראה במעלה אדומים. תרגולי אשטנגה ויניאסה קבוצתיים ואישיים, סדנאות, ריטריטים וליווי גופנפש.">
-  <meta property="og:image" content="images/hero.jpg">
+  <meta property="og:url" content="https://kamishayoga.co.il/">
+  <!-- כתובת מוחלטת: סורקי פייסבוק/וואטסאפ אינם פותרים נתיב יחסי.
+       og-cover.jpg הוא חיתוך 1200×630 של תמונת ההירו. -->
+  <meta property="og:image" content="https://kamishayoga.co.il/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="לימור בתנוחת לוחם מול קיר לבן">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="סטודיו יוגה קמישה | מעלה אדומים">
+  <meta name="twitter:description" content="מרחב אינטימי ומעורר השראה במעלה אדומים. תרגולי אשטנגה ויניאסה קבוצתיים ואישיים, סדנאות, ריטריטים וליווי גופנפש.">
+  <meta name="twitter:image" content="https://kamishayoga.co.il/images/og-cover.jpg">
+
+  <!-- תמונת ההירו היא ה-LCP של העמוד. ה-preload מקדים את הגילוי שלה
+       לפני פענוח ה-CSS. type="image/webp" גורם לדפדפן שאינו תומך
+       בפורמט לדלג על ההורדה במקום להוריד קובץ שלא ישמש אותו. -->
+  <link rel="preload" as="image" href="images/hero.webp" type="image/webp" fetchpriority="high">
 
   <!-- Google Fonts: Heebo בלבד (כותרות וטקסט) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -251,6 +283,11 @@
   a{color:var(--terracotta-dark); text-decoration:none; transition:color .25s var(--ease)}
   a:hover{color:var(--terracotta)}
   img{max-width:100%; display:block}
+  /* <picture> הוא עטיפה לוגית בלבד — הוא מגיש ל-WebP מקור נוסף ואינו
+     אמור להשתתף בפריסה. display:contents מוציא אותו מעץ הפריסה, כך
+     שה-<img> נשאר הילד הישיר לכל דבר: פריט flex ב-.logo, ושכבה
+     ממוקמת absolute בתוך .photo-box. */
+  picture{display:contents}
   ul{margin:0; padding:0; list-style:none}
   button{font:inherit; cursor:pointer; border:0; background:none; color:inherit}
 
@@ -915,11 +952,25 @@
     background:none; font:inherit; color:inherit; text-align:start;
     cursor:default;
   }
-  .testi__head:disabled{cursor:default; opacity:1; color:inherit}
   .testi__id{min-width:0}
   .testi__id b{display:block; font-weight:600; color:var(--sage-deep); font-size:var(--t-sm); letter-spacing:.01em}
   .stars--sm{display:none}
-  .testi__chev{display:none}
+
+  /* עוגן ויזואלי: גרש פתיחה גדול בפינה הפותחת, מתחת לטקסט.
+     הוא מה שמסמן "ציטוט" עוד לפני שקוראים מילה, והוא מונע מכרטיס
+     של שלוש מילים להיראות כמו שדה ריק. */
+  .testi::before{
+    content:'\201D';
+    position:absolute; inset-block-start:-6px; inset-inline-start:14px;
+    font-family:Georgia, 'Times New Roman', serif;
+    font-size:74px; line-height:1;
+    color:var(--sage-light); opacity:.38;
+    pointer-events:none; z-index:0;
+  }
+  .testi__body, .testi__head{position:relative; z-index:1}
+
+  /* מחווני הקרוסלה — במובייל בלבד (ראו media query) */
+  .testi-dots{display:none}
 
   /* ==========================================================================
      17. באנר CTA
@@ -995,7 +1046,7 @@
      19. פוטר
      ========================================================================== */
   .site-footer{background:var(--sage-deep); color:rgba(250,246,238,.7); padding-block:clamp(48px,6vw,72px) 0}
-  .site-footer h4{color:var(--cream); font-size:1rem; letter-spacing:.02em; margin-bottom:18px}
+  .site-footer h3{color:var(--cream); font-size:1rem; font-weight:700; line-height:1.35; letter-spacing:.02em; margin-bottom:18px}
   .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1.3fr; gap:clamp(28px,4vw,56px)}
   /* בפוטר מוצג הלוקאפ המלא של המותג בגרסת "על רקע כהה" (הקווים החמים
      והתגית הומרו לגוון שמנת כדי לעמוד בניגודיות מול המרווה הכהה). */
@@ -1095,39 +1146,90 @@
     .footer-grid{grid-template-columns:1fr; gap:32px}
     .wa-float{width:52px; height:52px; font-size:25px; inset-block-end:16px; inset-inline-start:16px}
 
-    /* --- המלצות: אקורדיון במובייל, כרטיס אחד פתוח בכל רגע --- */
-    .testi-grid{columns:1}
-    .testi-grid > .testi{margin-bottom:var(--space-3)}
-    .testi{padding:18px 20px}
-    .testi > .stars{display:none}          /* הדירוג עובר לכותרת */
-    .testi__body{flex:initial}
-    .testi__quote{margin-bottom:0}
+    /* ----------------------------------------------------------------
+       המלצות במובייל — קרוסלה אופקית עם הצמדה (scroll-snap)
 
+       קודם עמד כאן אקורדיון: שמונה כרטיסים מקופלים, ומה שנראה על
+       המסך היה שמונה שורות שם כמעט זהות בלי מילה אחת מההמלצות
+       עצמן. החלק היקר של המקטע היה בדיוק מה שהוסתר.
+
+       עכשיו: כרטיס אחד ברוחב כמעט מלא, עם הצצה לכרטיס הבא שמסמנת
+       שיש המשך, והציטוט גלוי במלואו. הגובה אחיד לכל הכרטיסים ולכן
+       ההצמדה חלקה, והציטוטים הקצרים ממורכזים אנכית כך שהם נקראים
+       כציטוט מודגש ולא כשארית של קופסה.
+       ---------------------------------------------------------------- */
+    .testi-grid{
+      columns:auto;                        /* ביטול פריסת ה-masonry */
+      display:flex;
+      gap:var(--space-3);
+      overflow-x:auto;
+      overflow-y:hidden;
+      scroll-snap-type:x mandatory;
+      scroll-padding-inline-start:var(--gutter);
+      overscroll-behavior-x:contain;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+      /* יציאה אל שולי המסך: הכרטיס הבא "נחתך" בקצה המסך ולא בתוך
+         השוליים, וזה מה שקורא כקרוסלה ולא כטבלה שנקטעה */
+      margin-inline:calc(var(--gutter) * -1);
+      /* מקום לצל התחתון של הכרטיסים, שאחרת נחתך בגלל overflow */
+      padding-block:6px 22px;
+      padding-inline:var(--gutter);
+    }
+    .testi-grid::-webkit-scrollbar{display:none}
+
+    .testi-grid > .testi{
+      flex:0 0 min(86%, 340px);
+      margin-bottom:0;
+      scroll-snap-align:start;
+    }
+    /* אנימציית הכניסה מנוטרלת כאן: כרטיס שגולל אופקית מחוץ למסך
+       לעולם לא חוצה את ה-IntersectionObserver, והיה נשאר שקוף. */
+    .testi-grid > .testi.reveal{opacity:1; transform:none}
+
+    .testi{
+      padding:24px 22px 18px;
+      border-radius:var(--r-md);
+      border-inline-start-width:3px;
+      box-shadow:var(--sh-md);
+    }
+    .testi::before{font-size:64px; inset-block-start:-2px; inset-inline-start:16px}
+    .testi > .stars{display:none}          /* הדירוג יורד לשורת הייחוס */
+
+    /* הציטוט תופס את כל הגובה הפנוי וממורכז בתוכו. flex-direction
+       עמודה ולא שורה, אחרת הפסקה מתכווצת לרוחב התוכן והשורות
+       נראות מרכוזות במקום מיושרות לימין. */
+    .testi__body{flex:1; display:flex; flex-direction:column; justify-content:center}
+    .testi__quote{margin-bottom:0; font-size:var(--t-lead); line-height:1.6}
+    /* ציטוט בן שורה-שתיים בתוך כרטיס בגובה אחיד נראה כמו שארית.
+       הוא מקבל מידה של ציטוט מודגש, וכך הריק סביבו הופך לכוונה.
+       המחלקה נקבעת ב-JS לפי אורך הטקסט בפועל. */
+    .testi--short .testi__quote{
+      font-size:var(--t-h3); font-weight:300;
+      line-height:1.38; letter-spacing:-.015em;
+    }
+
+    /* שורת הייחוס נצמדת לתחתית, מעליה קו הפרדה שקט */
     .testi__head{
-      order:-1;                            /* הכותרת עולה לראש הכרטיס */
-      padding:0; border-top:0;
-      min-height:56px; cursor:pointer;
+      margin-top:18px; padding-top:14px;
+      border-top:1px solid rgba(169,185,154,.45);
+      cursor:default;
     }
-    .stars--sm{display:flex; gap:2px; margin-top:3px; font-size:14px}
-    .testi__chev{
-      display:block; margin-inline-start:auto; flex:none;
-      font-size:22px; color:var(--sage);
-      transition:transform .45s var(--ease-expo);
-    }
-    .testi--acc.is-open .testi__chev{transform:rotate(180deg)}
+    .stars--sm{display:flex; gap:2px; margin-top:4px; font-size:13px}
 
-    /* הקיפול עצמו. ברירת המחדל (בלי JS) היא פתוח — כך התוכן
-       לעולם לא נעלם אם הסקריפט לא רץ. */
-    .testi--acc .testi__body{
-      display:grid; grid-template-rows:0fr;
-      opacity:0; margin-top:0; overflow:hidden;
-      transition:grid-template-rows .5s var(--ease-expo),
-                 opacity .35s var(--ease-expo),
-                 margin-top .5s var(--ease-expo);
+    /* מחווני התקדמות. הנקודה הפעילה נמתחת לקו קצר — סימון ברור
+       יותר מהגדלה, ובלי להוסיף עוד צבע לעמוד. */
+    .testi-dots{
+      display:flex; justify-content:center; gap:7px;
+      margin-top:var(--space-3);
     }
-    .testi--acc .testi__body > *{min-height:0}
-    .testi--acc.is-open .testi__body{grid-template-rows:1fr; opacity:1; margin-top:16px}
-
+    .testi-dots span{
+      width:6px; height:6px; flex:none;
+      border-radius:var(--r-pill);
+      background:var(--sage-light);
+      transition:width .4s var(--ease-expo), background-color .4s var(--ease-expo);
+    }
+    .testi-dots span.is-on{width:22px; background:var(--sage)}
   }
 
   @media (max-width:380px){
@@ -1280,7 +1382,10 @@
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
     <a class="logo" href="#hero" aria-label="Kamisha Boutique Yoga Studio — לדף הבית">
-      <img class="logo__mark" src="images/logo-mark.png" alt="" aria-hidden="true" width="190" height="168" decoding="async">
+      <picture>
+        <source type="image/webp" srcset="images/logo-mark.webp">
+        <img class="logo__mark" src="images/logo-mark.png" alt="" aria-hidden="true" width="190" height="168" fetchpriority="high" decoding="async">
+      </picture>
       <span class="logo__text">
         <span class="logo__name">Kamisha</span>
         <span class="logo__sub">Boutique Yoga Studio</span>
@@ -1313,7 +1418,10 @@
 <aside class="drawer" id="drawer" aria-label="תפריט ניווט" aria-hidden="true">
   <div class="drawer__top">
     <span class="logo">
-      <img class="logo__mark" src="images/logo-mark.png" alt="" aria-hidden="true" width="190" height="168" decoding="async">
+      <picture>
+        <source type="image/webp" srcset="images/logo-mark.webp">
+        <img class="logo__mark" src="images/logo-mark.png" alt="" aria-hidden="true" width="190" height="168" fetchpriority="high" decoding="async">
+      </picture>
       <span class="logo__text">
         <span class="logo__name">Kamisha</span>
         <span class="logo__sub">Yoga Studio</span>
@@ -1378,11 +1486,14 @@
         <span class="hero__ring floaty floaty--slow" aria-hidden="true"></span>
 
         <!-- תמונה: images/hero.jpg -->
-        <div class="photo-box photo-box--organic hero__photo is-zoom">
+        <div class="photo-box photo-box--organic hero__photo is-zoom is-landscape" style="--nat-ratio:1.6929">
           <div class="photo-box__fallback" aria-hidden="true">
             <svg class="ico"><use href="#i-meditate"></use></svg>
           </div>
-          <img src="images/hero.jpg" alt="תרגול יוגה בתנוחת לוחם" fetchpriority="high" decoding="async" onerror="this.remove()">
+          <picture>
+            <source type="image/webp" srcset="images/hero.webp">
+            <img src="images/hero.jpg" alt="תרגול יוגה בתנוחת לוחם" width="1400" height="827" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">
+          </picture>
         </div>
       </div>
     </div>
@@ -1396,11 +1507,14 @@
       <div class="about__art reveal">
         <span class="about__frame" aria-hidden="true"></span>
         <!-- תמונה: images/about-limor.jpg -->
-        <div class="photo-box about__photo is-zoom">
+        <div class="photo-box about__photo is-zoom is-portrait" style="--nat-ratio:0.7500">
           <div class="photo-box__fallback" aria-hidden="true">
             <svg class="ico"><use href="#i-lotus"></use></svg>
           </div>
-          <img src="images/about-limor.jpg" alt="הנחיה אישית בתרגול — התאמת תנוחה בסטודיו קמישה" loading="lazy" decoding="async" onerror="this.remove()">
+          <picture>
+            <source type="image/webp" srcset="images/about-limor.webp">
+            <img src="images/about-limor.jpg" alt="הנחיה אישית בתרגול — התאמת תנוחה בסטודיו קמישה" width="825" height="1100" loading="lazy" decoding="async" onerror="this.remove()">
+          </picture>
         </div>
       </div>
 
@@ -1463,11 +1577,14 @@
 
       <div class="studio__art reveal">
         <!-- תמונה: images/studio.jpg -->
-        <div class="photo-box photo-box--dark studio__photo is-zoom">
+        <div class="photo-box photo-box--dark studio__photo is-zoom is-portrait" style="--nat-ratio:0.7500">
           <div class="photo-box__fallback" aria-hidden="true">
             <svg class="ico"><use href="#i-home"></use></svg>
           </div>
-          <img src="images/studio.jpg" alt="חלל הסטודיו של קמישה עם מזרני תרגול ובלוקים" loading="lazy" decoding="async" onerror="this.remove()">
+          <picture>
+            <source type="image/webp" srcset="images/studio.webp">
+            <img src="images/studio.jpg" alt="חלל הסטודיו של קמישה עם מזרני תרגול ובלוקים" width="825" height="1100" loading="lazy" decoding="async" onerror="this.remove()">
+          </picture>
         </div>
       </div>
     </div>
@@ -1490,37 +1607,61 @@
 
       <!-- תמונות: images/gallery-1.jpg … gallery-8.jpg -->
       <div class="gallery-grid" data-stagger>
-        <div class="photo-box is-zoom reveal">
+        <div class="photo-box is-zoom reveal is-portrait" style="--nat-ratio:0.7500">
           <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-meditate"></use></svg></div>
-          <img src="images/gallery-1.jpg" alt="קבוצת מתרגלים במנוחה על המזרנים בחלל הסטודיו" loading="lazy" decoding="async" onerror="this.remove()">
+          <picture>
+            <source type="image/webp" srcset="images/gallery-1.webp">
+            <img src="images/gallery-1.jpg" alt="קבוצת מתרגלים במנוחה על המזרנים בחלל הסטודיו" width="750" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </picture>
         </div>
-        <div class="photo-box photo-box--warm is-zoom reveal">
+        <div class="photo-box photo-box--warm is-zoom reveal is-portrait" style="--nat-ratio:0.7500">
           <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-leaf"></use></svg></div>
-          <img src="images/gallery-2.jpg" alt="תרגול כפיפה קדימה בישיבה בעזרת בלוק" loading="lazy" decoding="async" onerror="this.remove()">
+          <picture>
+            <source type="image/webp" srcset="images/gallery-2.webp">
+            <img src="images/gallery-2.jpg" alt="תרגול כפיפה קדימה בישיבה בעזרת בלוק" width="750" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </picture>
         </div>
-        <div class="photo-box is-zoom reveal">
+        <div class="photo-box is-zoom reveal is-portrait" style="--nat-ratio:0.7500">
           <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-lotus"></use></svg></div>
-          <img src="images/gallery-3.jpg" alt="תרגול נשימה ונוכחות בסטודיו" loading="lazy" decoding="async" onerror="this.remove()">
+          <picture>
+            <source type="image/webp" srcset="images/gallery-3.webp">
+            <img src="images/gallery-3.jpg" alt="תרגול נשימה ונוכחות בסטודיו" width="750" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </picture>
         </div>
-        <div class="photo-box photo-box--dark is-zoom reveal">
+        <div class="photo-box photo-box--dark is-zoom reveal is-square" style="--nat-ratio:1.0000">
           <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-users"></use></svg></div>
-          <img src="images/gallery-4.jpg" alt="שיעור קבוצתי — מתרגלים בתנוחה עם ידיים מורמות" loading="lazy" decoding="async" onerror="this.remove()">
+          <picture>
+            <source type="image/webp" srcset="images/gallery-4.webp">
+            <img src="images/gallery-4.jpg" alt="שיעור קבוצתי — מתרגלים בתנוחה עם ידיים מורמות" width="1000" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </picture>
         </div>
-        <div class="photo-box is-zoom reveal">
+        <div class="photo-box is-zoom reveal is-portrait" style="--nat-ratio:0.7500">
           <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-sun"></use></svg></div>
-          <img src="images/gallery-5.jpg" alt="תרגול תנוחת צד על המזרן" loading="lazy" decoding="async" onerror="this.remove()">
+          <picture>
+            <source type="image/webp" srcset="images/gallery-5.webp">
+            <img src="images/gallery-5.jpg" alt="תרגול תנוחת צד על המזרן" width="750" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </picture>
         </div>
-        <div class="photo-box photo-box--warm is-zoom reveal">
+        <div class="photo-box photo-box--warm is-zoom reveal is-portrait" style="--nat-ratio:0.7500">
           <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-gem"></use></svg></div>
-          <img src="images/gallery-6.jpg" alt="קבוצת מתרגלים במנוחה על המזרנים בסטודיו" loading="lazy" decoding="async" onerror="this.remove()">
+          <picture>
+            <source type="image/webp" srcset="images/gallery-6.webp">
+            <img src="images/gallery-6.jpg" alt="קבוצת מתרגלים במנוחה על המזרנים בסטודיו" width="750" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </picture>
         </div>
-        <div class="photo-box is-zoom reveal">
+        <div class="photo-box is-zoom reveal is-portrait" style="--nat-ratio:0.7500">
           <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-mountain"></use></svg></div>
-          <img src="images/gallery-7.jpg" alt="תרגול בתנוחת ישיבה בסטודיו" loading="lazy" decoding="async" onerror="this.remove()">
+          <picture>
+            <source type="image/webp" srcset="images/gallery-7.webp">
+            <img src="images/gallery-7.jpg" alt="תרגול בתנוחת ישיבה בסטודיו" width="750" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </picture>
         </div>
-        <div class="photo-box photo-box--dark is-zoom reveal">
+        <div class="photo-box photo-box--dark is-zoom reveal is-portrait" style="--nat-ratio:0.7500">
           <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-wind"></use></svg></div>
-          <img src="images/gallery-8.jpg" alt="מבט מלמעלה על קבוצת מתרגלים במנוחה" loading="lazy" decoding="async" onerror="this.remove()">
+          <picture>
+            <source type="image/webp" srcset="images/gallery-8.webp">
+            <img src="images/gallery-8.jpg" alt="מבט מלמעלה על קבוצת מתרגלים במנוחה" width="750" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </picture>
         </div>
       </div>
     </div>
@@ -1651,24 +1792,33 @@
            האמיתי שלה. הריק נעלם, התמונות מקבלות נוכחות גדולה יותר,
            והמקטע מפסיק לחזור על אותה חלוקה דו-טורית כמו שכניו. -->
       <div class="retreat-band" data-stagger>
-        <figure class="reveal">
-          <div class="photo-box is-zoom">
+        <figure class="reveal" style="--nat-ratio:1.5007">
+          <div class="photo-box is-zoom is-landscape" style="--nat-ratio:1.5007">
             <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-mountain"></use></svg></div>
-            <img src="images/retreat-1.jpg" alt="קבוצה גדולה בתרגול יוגה בגן פתוח, בריטריט" loading="lazy" decoding="async" onerror="this.remove()">
+            <picture>
+              <source type="image/webp" srcset="images/retreat-1.webp">
+              <img src="images/retreat-1.jpg" alt="קבוצה גדולה בתרגול יוגה בגן פתוח, בריטריט" width="1100" height="733" loading="lazy" decoding="async" onerror="this.remove()">
+            </picture>
           </div>
           <figcaption>ריטריט יוגה בטבע</figcaption>
         </figure>
-        <figure class="reveal">
-          <div class="photo-box photo-box--dark is-zoom">
+        <figure class="reveal" style="--nat-ratio:0.7500">
+          <div class="photo-box photo-box--dark is-zoom is-portrait" style="--nat-ratio:0.7500">
             <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-meditate"></use></svg></div>
-            <img src="images/retreat-2.jpg" alt="קבוצת משתתפים במדיטציה משותפת" loading="lazy" decoding="async" onerror="this.remove()">
+            <picture>
+              <source type="image/webp" srcset="images/retreat-2.webp">
+              <img src="images/retreat-2.jpg" alt="קבוצת משתתפים במדיטציה משותפת" width="825" height="1100" loading="lazy" decoding="async" onerror="this.remove()">
+            </picture>
           </div>
           <figcaption>מדיטציה בקבוצה</figcaption>
         </figure>
-        <figure class="reveal">
-          <div class="photo-box photo-box--warm is-zoom">
+        <figure class="reveal" style="--nat-ratio:1.5048">
+          <div class="photo-box photo-box--warm is-zoom is-landscape" style="--nat-ratio:1.5048">
             <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-sun"></use></svg></div>
-            <img src="images/retreat-3.jpg" alt="תרגול עמידת ראש על שפת הים" loading="lazy" decoding="async" onerror="this.remove()">
+            <picture>
+              <source type="image/webp" srcset="images/retreat-3.webp">
+              <img src="images/retreat-3.jpg" alt="תרגול עמידת ראש על שפת הים" width="1100" height="731" loading="lazy" decoding="async" onerror="this.remove()">
+            </picture>
           </div>
           <figcaption>תרגול יוגה בחוץ</figcaption>
         </figure>
@@ -1715,13 +1865,19 @@
 
       <!-- תמונות: images/jewelry-1.jpg, images/jewelry-2.jpg -->
       <div class="jewelry__photos reveal" data-stagger>
-        <div class="photo-box photo-box--warm is-zoom">
+        <div class="photo-box photo-box--warm is-zoom is-landscape" style="--nat-ratio:1.7921">
           <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-gem"></use></svg></div>
-          <img src="images/jewelry-1.jpg" alt="טבעות זהב מקולקציית קמישה עם החריטות SANTOSHA, SATYA ו-KARMA" loading="lazy" decoding="async" onerror="this.remove()">
+          <picture>
+            <source type="image/webp" srcset="images/jewelry-1.webp">
+            <img src="images/jewelry-1.jpg" alt="טבעות זהב מקולקציית קמישה עם החריטות SANTOSHA, SATYA ו-KARMA" width="1000" height="558" loading="lazy" decoding="async" onerror="this.remove()">
+          </picture>
         </div>
-        <div class="photo-box is-zoom">
+        <div class="photo-box is-zoom is-square" style="--nat-ratio:1.0000">
           <div class="photo-box__fallback" aria-hidden="true"><svg class="ico"><use href="#i-lotus"></use></svg></div>
-          <img src="images/jewelry-2.jpg" alt="צמידי כסף מקולקציית קמישה עם החריטות SANTOSHA ו-TAPAS" loading="lazy" decoding="async" onerror="this.remove()">
+          <picture>
+            <source type="image/webp" srcset="images/jewelry-2.webp">
+            <img src="images/jewelry-2.jpg" alt="צמידי כסף מקולקציית קמישה עם החריטות SANTOSHA ו-TAPAS" width="1000" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </picture>
         </div>
       </div>
     </div>
@@ -1745,7 +1901,7 @@
       <div class="testi-grid" data-stagger>
 
         <article class="testi reveal">
-          <!-- דירוג לתצוגת דסקטופ (מוסתר במובייל, שם הדירוג יושב בכותרת) -->
+          <!-- דירוג לתצוגת דסקטופ (במובייל הוא יורד לשורת הייחוס, כדי לפנות גובה לציטוט) -->
           <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
           </div>
@@ -1754,19 +1910,18 @@
             <p class="testi__quote">מקצועיות ברמה אחרת!!!!! אושר עילאי כשנכנסים לסטודיו אווירה רגועה הנאה שחרור ...סוג הספורט היחיד שאני מוכנה לתרגל רק בגלל סטודיו קמישה והמורה המדהימה שאין כמותה ולא תהיה !!!</p>
           </div>
 
-          <!-- במובייל זו כותרת האקורדיון; בדסקטופ זו שורת השם בתחתית הכרטיס -->
-          <button class="testi__head" type="button">
+          <!-- שורת הייחוס: ספל ראשי תיבות, שם ודירוג. בתחתית הכרטיס בכל רוחב מסך -->
+          <div class="testi__head">
             <span class="testi__avatar" aria-hidden="true">ג</span>
             <span class="testi__id">
               <b>גודי א.</b>
               <span class="stars stars--sm" aria-hidden="true"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg></span>
             </span>
-            <svg class="ico testi__chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
-          </button>
+          </div>
         </article>
 
         <article class="testi reveal">
-          <!-- דירוג לתצוגת דסקטופ (מוסתר במובייל, שם הדירוג יושב בכותרת) -->
+          <!-- דירוג לתצוגת דסקטופ (במובייל הוא יורד לשורת הייחוס, כדי לפנות גובה לציטוט) -->
           <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
           </div>
@@ -1775,19 +1930,18 @@
             <p class="testi__quote">לימורי אישה מאוד מיוחדת, העברת היוגה בדרך טובה ונעימה, מקצועית, לצאת מהיוגה של לימור זה להתחדש במלוא האנרגיה הדרושה. פשוט כיף להגיע, לחוות ולהתמלא מחדש! תודה את אישה מהממת! ואין על שיעורי היוגה שלך 🧘🏻‍♀️</p>
           </div>
 
-          <!-- במובייל זו כותרת האקורדיון; בדסקטופ זו שורת השם בתחתית הכרטיס -->
-          <button class="testi__head" type="button">
+          <!-- שורת הייחוס: ספל ראשי תיבות, שם ודירוג. בתחתית הכרטיס בכל רוחב מסך -->
+          <div class="testi__head">
             <span class="testi__avatar" aria-hidden="true">ג</span>
             <span class="testi__id">
               <b>גליה ע.</b>
               <span class="stars stars--sm" aria-hidden="true"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg></span>
             </span>
-            <svg class="ico testi__chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
-          </button>
+          </div>
         </article>
 
         <article class="testi reveal">
-          <!-- דירוג לתצוגת דסקטופ (מוסתר במובייל, שם הדירוג יושב בכותרת) -->
+          <!-- דירוג לתצוגת דסקטופ (במובייל הוא יורד לשורת הייחוס, כדי לפנות גובה לציטוט) -->
           <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
           </div>
@@ -1796,19 +1950,18 @@
             <p class="testi__quote">מדריכה מדהימה. אימון מקצועי לגוף ולנפש</p>
           </div>
 
-          <!-- במובייל זו כותרת האקורדיון; בדסקטופ זו שורת השם בתחתית הכרטיס -->
-          <button class="testi__head" type="button">
+          <!-- שורת הייחוס: ספל ראשי תיבות, שם ודירוג. בתחתית הכרטיס בכל רוחב מסך -->
+          <div class="testi__head">
             <span class="testi__avatar" aria-hidden="true">מ</span>
             <span class="testi__id">
               <b>מוריה פ.</b>
               <span class="stars stars--sm" aria-hidden="true"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg></span>
             </span>
-            <svg class="ico testi__chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
-          </button>
+          </div>
         </article>
 
         <article class="testi reveal">
-          <!-- דירוג לתצוגת דסקטופ (מוסתר במובייל, שם הדירוג יושב בכותרת) -->
+          <!-- דירוג לתצוגת דסקטופ (במובייל הוא יורד לשורת הייחוס, כדי לפנות גובה לציטוט) -->
           <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
           </div>
@@ -1817,19 +1970,18 @@
             <p class="testi__quote">וואו, סטודיו שמשלב תרגול יוגה לצד תחושת רגיעה וסיפוק אינסופי! לימור המהממת דואגת לכל פרט ופרט ולא מחסירה מהמתרגלות כלום! מחכה כל פעם מחדש לקראת התרגול. מומלץ בחום!!!!</p>
           </div>
 
-          <!-- במובייל זו כותרת האקורדיון; בדסקטופ זו שורת השם בתחתית הכרטיס -->
-          <button class="testi__head" type="button">
+          <!-- שורת הייחוס: ספל ראשי תיבות, שם ודירוג. בתחתית הכרטיס בכל רוחב מסך -->
+          <div class="testi__head">
             <span class="testi__avatar" aria-hidden="true">ש</span>
             <span class="testi__id">
               <b>שירן א.</b>
               <span class="stars stars--sm" aria-hidden="true"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg></span>
             </span>
-            <svg class="ico testi__chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
-          </button>
+          </div>
         </article>
 
         <article class="testi reveal">
-          <!-- דירוג לתצוגת דסקטופ (מוסתר במובייל, שם הדירוג יושב בכותרת) -->
+          <!-- דירוג לתצוגת דסקטופ (במובייל הוא יורד לשורת הייחוס, כדי לפנות גובה לציטוט) -->
           <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
           </div>
@@ -1838,19 +1990,18 @@
             <p class="testi__quote">לימוד מהממת, נותנת יחס אישי. החוויה בכל שיעור עוצמתית.</p>
           </div>
 
-          <!-- במובייל זו כותרת האקורדיון; בדסקטופ זו שורת השם בתחתית הכרטיס -->
-          <button class="testi__head" type="button">
+          <!-- שורת הייחוס: ספל ראשי תיבות, שם ודירוג. בתחתית הכרטיס בכל רוחב מסך -->
+          <div class="testi__head">
             <span class="testi__avatar" aria-hidden="true">מ</span>
             <span class="testi__id">
               <b>מירב ח.</b>
               <span class="stars stars--sm" aria-hidden="true"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg></span>
             </span>
-            <svg class="ico testi__chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
-          </button>
+          </div>
         </article>
 
         <article class="testi reveal">
-          <!-- דירוג לתצוגת דסקטופ (מוסתר במובייל, שם הדירוג יושב בכותרת) -->
+          <!-- דירוג לתצוגת דסקטופ (במובייל הוא יורד לשורת הייחוס, כדי לפנות גובה לציטוט) -->
           <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
           </div>
@@ -1859,19 +2010,18 @@
             <p class="testi__quote">לימורי מיוחדת! הכי מקצועית בתחום! סטודיו מושלם, אווירה מדהימה! הכי מומלצת!</p>
           </div>
 
-          <!-- במובייל זו כותרת האקורדיון; בדסקטופ זו שורת השם בתחתית הכרטיס -->
-          <button class="testi__head" type="button">
+          <!-- שורת הייחוס: ספל ראשי תיבות, שם ודירוג. בתחתית הכרטיס בכל רוחב מסך -->
+          <div class="testi__head">
             <span class="testi__avatar" aria-hidden="true">ר</span>
             <span class="testi__id">
               <b>רינת ע.</b>
               <span class="stars stars--sm" aria-hidden="true"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg></span>
             </span>
-            <svg class="ico testi__chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
-          </button>
+          </div>
         </article>
 
         <article class="testi reveal">
-          <!-- דירוג לתצוגת דסקטופ (מוסתר במובייל, שם הדירוג יושב בכותרת) -->
+          <!-- דירוג לתצוגת דסקטופ (במובייל הוא יורד לשורת הייחוס, כדי לפנות גובה לציטוט) -->
           <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
           </div>
@@ -1880,19 +2030,18 @@
             <p class="testi__quote">מרחב של טוב💙</p>
           </div>
 
-          <!-- במובייל זו כותרת האקורדיון; בדסקטופ זו שורת השם בתחתית הכרטיס -->
-          <button class="testi__head" type="button">
+          <!-- שורת הייחוס: ספל ראשי תיבות, שם ודירוג. בתחתית הכרטיס בכל רוחב מסך -->
+          <div class="testi__head">
             <span class="testi__avatar" aria-hidden="true">ה</span>
             <span class="testi__id">
               <b>הדס ש.</b>
               <span class="stars stars--sm" aria-hidden="true"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg></span>
             </span>
-            <svg class="ico testi__chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
-          </button>
+          </div>
         </article>
 
         <article class="testi reveal">
-          <!-- דירוג לתצוגת דסקטופ (מוסתר במובייל, שם הדירוג יושב בכותרת) -->
+          <!-- דירוג לתצוגת דסקטופ (במובייל הוא יורד לשורת הייחוס, כדי לפנות גובה לציטוט) -->
           <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">
             <svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg>
           </div>
@@ -1901,18 +2050,22 @@
             <p class="testi__quote">מעולה! עושה פלאים</p>
           </div>
 
-          <!-- במובייל זו כותרת האקורדיון; בדסקטופ זו שורת השם בתחתית הכרטיס -->
-          <button class="testi__head" type="button">
+          <!-- שורת הייחוס: ספל ראשי תיבות, שם ודירוג. בתחתית הכרטיס בכל רוחב מסך -->
+          <div class="testi__head">
             <span class="testi__avatar" aria-hidden="true">נ</span>
             <span class="testi__id">
               <b>נעם פ.</b>
               <span class="stars stars--sm" aria-hidden="true"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"></use></svg></span>
             </span>
-            <svg class="ico testi__chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
-          </button>
+          </div>
         </article>
 
       </div>
+
+      <!-- מחווני הקרוסלה במובייל. הנקודות נבנות ב-JS ומסומנות aria-hidden:
+           הן חיווי התקדמות ויזואלי בלבד, וכל ההמלצות ממילא נמצאות ב-DOM
+           וזמינות לקורא מסך ברצף. -->
+      <div class="testi-dots" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -2013,14 +2166,17 @@
     <div class="footer-grid">
 
       <div>
-        <img class="footer-lockup" src="images/logo-lockup-light.png"
-             alt="Kamisha Boutique Yoga Studio — Body · Mind · Soul"
-             width="244" height="360" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="images/logo-lockup-light.webp">
+          <img class="footer-lockup" src="images/logo-lockup-light.png"
+               alt="Kamisha Boutique Yoga Studio — Body · Mind · Soul"
+               width="244" height="360" loading="lazy" decoding="async">
+        </picture>
         <p class="footer-about">מרחב אינטימי ומעורר השראה במעלה אדומים, שבו כל מתרגל.ת מוזמנ.ת לפגוש את עצמו.ה בדיוק כפי שהוא.</p>
       </div>
 
       <nav aria-label="קישורים מהירים">
-        <h4>קישורים מהירים</h4>
+        <h3>קישורים מהירים</h3>
         <div class="footer-links">
           <a href="#hero">בית</a>
           <a href="#about">אודותיי</a>
@@ -2033,7 +2189,7 @@
       </nav>
 
       <div>
-        <h4>יצירת קשר</h4>
+        <h3>יצירת קשר</h3>
         <div class="footer-contact">
           <a href="tel:0505172253">
             <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
@@ -2069,9 +2225,13 @@
 {
   "@context":"https://schema.org",
   "@type":["HealthAndBeautyBusiness","SportsActivityLocation"],
+  "@id":"https://kamishayoga.co.il/#studio",
+  "url":"https://kamishayoga.co.il/",
   "name":"Kamisha Boutique Yoga Studio",
   "alternateName":"סטודיו יוגה קמישה",
   "description":"סטודיו יוגה בוטיק במעלה אדומים בהנחיית לימור — תרגולי אשטנגה ויניאסה קבוצתיים ואישיים, סדנאות, ריטריטים וליווי גופנפש.",
+  "image":["https://kamishayoga.co.il/images/hero.jpg","https://kamishayoga.co.il/images/studio.jpg"],
+  "logo":"https://kamishayoga.co.il/images/logo-mark.png",
   "telephone":"+972-50-517-2253",
   "email":"marketing@kamishajewelry.com",
   "address":{
@@ -2081,7 +2241,17 @@
     "addressCountry":"IL"
   },
   "founder":{"@type":"Person","name":"לימור בן דוד"},
-  "areaServed":"מעלה אדומים והסביבה"
+  "areaServed":"מעלה אדומים והסביבה",
+  "hasOfferCatalog":{
+    "@type":"OfferCatalog",
+    "name":"השיעורים והפעילויות",
+    "itemListElement":[
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"תרגולים קבוצתיים","description":"שיעורי אשטנגה וויניאסה יוגה במרחב הסטודיו האינטימי. כל הרמות, 75 דקות."}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"תרגולים אישיים","description":"תרגול אישי 1:1 עם התאמות אישיות. 60 דקות."}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"ליווי גוף נפש","description":"תהליך ליווי התפתחות ושינוי ייחודי של חמישה מפגשים."}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"מפגשי העמקה וסדנאות","description":"סדנאות העמקה בנושאים ספציפיים ומסעות העמקה בטבע. 4 מפגשים."}}
+    ]
+  }
 }
 </script>
 
@@ -2338,57 +2508,59 @@
   }, { passive: true });
 
   /* ----------------------------------------------------------------------
-     5. המלצות — אקורדיון במובייל בלבד (כרטיס אחד פתוח בכל רגע)
+     5. המלצות — מחווני הקרוסלה במובייל
+
+     הגלילה עצמה היא CSS טהור (scroll-snap), ועובדת גם בלי הסקריפט.
+     כל מה שכאן הוא חיווי: איזו המלצה נמצאת עכשיו מול העין.
+
+     המדידה נעשית ב-getBoundingClientRect ולא ב-scrollLeft/offsetLeft,
+     כי בעמוד RTL ערכי ה-scrollLeft שליליים וההצמדה בין שתי מערכות
+     הצירים שבירה. מלבנים ביחס למסך הם אותו דבר בשני הכיוונים.
      ---------------------------------------------------------------------- */
-  var testiCards = Array.prototype.slice.call(document.querySelectorAll('.testi'));
-  var accMQ = window.matchMedia('(max-width: 600px)');
+  var testiGrid = document.querySelector('.testi-grid');
+  var testiDots = document.querySelector('.testi-dots');
+  var testiCards = testiGrid
+    ? Array.prototype.slice.call(testiGrid.querySelectorAll('.testi'))
+    : [];
 
-  function closeAllTesti() {
-    testiCards.forEach(function (c) {
-      c.classList.remove('is-open');
-      var h = c.querySelector('.testi__head');
-      if (h && c.classList.contains('testi--acc')) h.setAttribute('aria-expanded', 'false');
-    });
-  }
-
-  function syncAccordion(isMobile) {
-    testiCards.forEach(function (card, i) {
-      var head = card.querySelector('.testi__head');
-      var body = card.querySelector('.testi__body');
-      if (!head || !body) return;
-
-      if (isMobile) {
-        card.classList.add('testi--acc');
-        card.classList.remove('is-open');
-        head.disabled = false;
-        head.setAttribute('aria-controls', body.id || (body.id = 'testi-body-' + i));
-        head.setAttribute('aria-expanded', 'false');
-      } else {
-        // בדסקטופ הכל גלוי, והכותרת אינה אינטראקטיבית כלל
-        card.classList.remove('testi--acc', 'is-open');
-        head.disabled = true;
-        head.removeAttribute('aria-controls');
-        head.removeAttribute('aria-expanded');
-      }
-    });
-  }
-
+  // ציטוט קצר מקבל מידה גדולה יותר במובייל (ראו .testi--short ב-CSS)
   testiCards.forEach(function (card) {
-    var head = card.querySelector('.testi__head');
-    if (!head) return;
-    head.addEventListener('click', function () {
-      if (!card.classList.contains('testi--acc')) return;   // דסקטופ — אין פעולה
-      var wasOpen = card.classList.contains('is-open');
-      closeAllTesti();
-      if (!wasOpen) {
-        card.classList.add('is-open');
-        head.setAttribute('aria-expanded', 'true');
-      }
-    });
+    var q = card.querySelector('.testi__quote');
+    if (q && q.textContent.trim().length <= 60) card.classList.add('testi--short');
   });
 
-  syncAccordion(accMQ.matches);
-  accMQ.addEventListener('change', function (e) { syncAccordion(e.matches); });
+  if (testiGrid && testiDots && testiCards.length > 1) {
+    var dotEls = testiCards.map(function () {
+      return testiDots.appendChild(document.createElement('span'));
+    });
+
+    var dotsTicking = false;
+    function syncDots() {
+      dotsTicking = false;
+      // בדסקטופ אין גלילה אופקית והמחוונים מוסתרים ב-CSS
+      if (testiGrid.scrollWidth <= testiGrid.clientWidth + 1) return;
+
+      var box = testiGrid.getBoundingClientRect();
+      var mid = box.left + box.width / 2;
+      var best = 0, bestDist = Infinity;
+
+      testiCards.forEach(function (card, i) {
+        var r = card.getBoundingClientRect();
+        var dist = Math.abs((r.left + r.width / 2) - mid);
+        if (dist < bestDist) { bestDist = dist; best = i; }
+      });
+
+      dotEls.forEach(function (d, i) { d.classList.toggle('is-on', i === best); });
+    }
+
+    function queueDots() {
+      if (!dotsTicking) { dotsTicking = true; window.requestAnimationFrame(syncDots); }
+    }
+
+    testiGrid.addEventListener('scroll', queueDots, { passive: true });
+    window.addEventListener('resize', queueDots, { passive: true });
+    syncDots();
+  }
 
   /* ----------------------------------------------------------------------
      6. הדגשת הקישור הפעיל בניווט

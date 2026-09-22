@@ -5,6 +5,7 @@
   "description": "אתר סטטי חד-עמודי לסטודיו יוגה קמישה. אין שלב build אמיתי — הסקריפט קיים רק כדי שהגדרת build ישנה בממשק של Netlify לא תכשיל את הפריסה.",
   "scripts": {
     "build": "echo 'static site — nothing to build'",
-    "start": "python3 -m http.server 8000"
+    "start": "python3 -m http.server 8000",
+    "images": "for f in images/*.jpg; do cwebp -q 82 -m 6 -mt -quiet \"$f\" -o \"${f%.jpg}.webp\"; done; for f in images/*.png; do cwebp -q 90 -m 6 -mt -alpha_q 100 -quiet \"$f\" -o \"${f%.png}.webp\"; done; echo 'webp rebuilt'"
   }
 }
